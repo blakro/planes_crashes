@@ -1,0 +1,193 @@
+{
+  "split": {
+    "protocol": "out-of-time",
+    "split_year": 1997,
+    "n_train": 4447,
+    "n_test": 797,
+    "train_years": [
+      1908,
+      1996
+    ],
+    "test_years": [
+      1997,
+      2009
+    ],
+    "train_positive_rate": 0.6726,
+    "test_positive_rate": 0.6537
+  },
+  "cv": {
+    "scheme": "StratifiedKFold(n_splits=5, shuffle=True)",
+    "random_state": 42
+  },
+  "threshold_policy": "youden",
+  "leaderboard": [
+    {
+      "name": "Baseline (majority class)",
+      "tier": "baseline",
+      "best_params": {},
+      "cv_roc_auc": 0.4995916090763131,
+      "oof_roc_auc": 0.4995916090763131,
+      "oof_pr_auc": 0.6723858263044361,
+      "oof_f1_at_f1_threshold": 0.8042484538854531,
+      "threshold_f1_max": 0.05,
+      "threshold_youden": 1.0,
+      "oof_youden_j": 0.0,
+      "threshold_policy": "youden",
+      "decision_threshold": 1.0,
+      "fit_seconds": 3.0
+    },
+    {
+      "name": "Logistic Regression",
+      "tier": "benchmark",
+      "best_params": {
+        "C": 0.05
+      },
+      "cv_roc_auc": 0.7119243648745585,
+      "oof_roc_auc": 0.7105049121724146,
+      "oof_pr_auc": 0.8205544732504423,
+      "oof_f1_at_f1_threshold": 0.8088360237892949,
+      "threshold_f1_max": 0.27,
+      "threshold_youden": 0.5152,
+      "oof_youden_j": 0.3237,
+      "threshold_policy": "youden",
+      "decision_threshold": 0.5152,
+      "fit_seconds": 3.3
+    },
+    {
+      "name": "Decision Tree",
+      "tier": "benchmark",
+      "best_params": {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      "cv_roc_auc": 0.6813657017416944,
+      "oof_roc_auc": 0.6798488413959828,
+      "oof_pr_auc": 0.8067446231348345,
+      "oof_f1_at_f1_threshold": 0.8042484538854531,
+      "threshold_f1_max": 0.05,
+      "threshold_youden": 0.4953,
+      "oof_youden_j": 0.2728,
+      "threshold_policy": "youden",
+      "decision_threshold": 0.4953,
+      "fit_seconds": 3.1
+    },
+    {
+      "name": "Random Forest",
+      "tier": "advanced",
+      "best_params": {
+        "max_depth": 14,
+        "min_samples_leaf": 1
+      },
+      "cv_roc_auc": 0.7086909238190685,
+      "oof_roc_auc": 0.7052214335313634,
+      "oof_pr_auc": 0.8283250092392362,
+      "oof_f1_at_f1_threshold": 0.8067573135558302,
+      "threshold_f1_max": 0.3,
+      "threshold_youden": 0.5783,
+      "oof_youden_j": 0.3062,
+      "threshold_policy": "youden",
+      "decision_threshold": 0.5783,
+      "fit_seconds": 37.2
+    },
+    {
+      "name": "XGBoost",
+      "tier": "advanced",
+      "best_params": {
+        "max_depth": 3,
+        "min_child_weight": 1,
+        "reg_lambda": 5.0
+      },
+      "cv_roc_auc": 0.7090556107336259,
+      "oof_roc_auc": 0.7067656724753013,
+      "oof_pr_auc": 0.8312381053144832,
+      "oof_f1_at_f1_threshold": 0.8086489542114189,
+      "threshold_f1_max": 0.26,
+      "threshold_youden": 0.554,
+      "oof_youden_j": 0.309,
+      "threshold_policy": "youden",
+      "decision_threshold": 0.554,
+      "fit_seconds": 19.8
+    },
+    {
+      "name": "LightGBM",
+      "tier": "advanced",
+      "best_params": {
+        "min_child_samples": 30,
+        "num_leaves": 15
+      },
+      "cv_roc_auc": 0.6924477970728511,
+      "oof_roc_auc": 0.6914158225592528,
+      "oof_pr_auc": 0.8232597320869303,
+      "oof_f1_at_f1_threshold": 0.8057395143487859,
+      "threshold_f1_max": 0.165,
+      "threshold_youden": 0.5303,
+      "oof_youden_j": 0.2837,
+      "threshold_policy": "youden",
+      "decision_threshold": 0.5303,
+      "fit_seconds": 9.2
+    }
+  ],
+  "champion": "XGBoost",
+  "benchmark": "Logistic Regression",
+  "champion_threshold": 0.554,
+  "expanding_window_cv": [
+    {
+      "train_before": 1960,
+      "test_window": "1960-1969",
+      "n_train": 1619,
+      "n_test": 721,
+      "roc_auc": 0.7002269166351505,
+      "pr_auc": 0.8321197508263667
+    },
+    {
+      "train_before": 1970,
+      "test_window": "1970-1979",
+      "n_train": 2340,
+      "n_test": 836,
+      "roc_auc": 0.7280557703244109,
+      "pr_auc": 0.8437057910782204
+    },
+    {
+      "train_before": 1980,
+      "test_window": "1980-1989",
+      "n_train": 3176,
+      "n_test": 712,
+      "roc_auc": 0.7132530227280787,
+      "pr_auc": 0.8151030429498269
+    },
+    {
+      "train_before": 1990,
+      "test_window": "1990-1999",
+      "n_train": 3888,
+      "n_test": 559,
+      "roc_auc": 0.668111954195503,
+      "pr_auc": 0.7668533879472399
+    }
+  ],
+  "n_model_features": 23,
+  "model_features": [
+    "year",
+    "decade",
+    "month",
+    "day_of_week",
+    "hour",
+    "hour_missing",
+    "aboard",
+    "log_aboard",
+    "route_legs",
+    "route_legs_missing",
+    "has_flight_number",
+    "has_route",
+    "has_registration",
+    "has_construction_number",
+    "over_water",
+    "operator_category",
+    "manufacturer",
+    "manufacturer_bloc",
+    "region",
+    "country",
+    "time_of_day",
+    "aboard_band",
+    "operator"
+  ]
+}

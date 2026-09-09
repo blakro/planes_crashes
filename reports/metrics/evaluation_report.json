@@ -1,0 +1,1167 @@
+{
+  "champion": "XGBoost",
+  "benchmark": "Logistic Regression",
+  "split": {
+    "protocol": "out-of-time",
+    "split_year": 1997,
+    "n_train": 4447,
+    "n_test": 797,
+    "train_years": [
+      1908,
+      1996
+    ],
+    "test_years": [
+      1997,
+      2009
+    ],
+    "train_positive_rate": 0.6726,
+    "test_positive_rate": 0.6537
+  },
+  "cv_leaderboard": [
+    {
+      "name": "Baseline (majority class)",
+      "tier": "baseline",
+      "best_params": {},
+      "cv_roc_auc": 0.4995916090763131,
+      "oof_roc_auc": 0.4995916090763131,
+      "oof_pr_auc": 0.6723858263044361,
+      "oof_f1_at_f1_threshold": 0.8042484538854531,
+      "threshold_f1_max": 0.05,
+      "threshold_youden": 1.0,
+      "oof_youden_j": 0.0,
+      "threshold_policy": "youden",
+      "decision_threshold": 1.0,
+      "fit_seconds": 3.0
+    },
+    {
+      "name": "Logistic Regression",
+      "tier": "benchmark",
+      "best_params": {
+        "C": 0.05
+      },
+      "cv_roc_auc": 0.7119243648745585,
+      "oof_roc_auc": 0.7105049121724146,
+      "oof_pr_auc": 0.8205544732504423,
+      "oof_f1_at_f1_threshold": 0.8088360237892949,
+      "threshold_f1_max": 0.27,
+      "threshold_youden": 0.5152,
+      "oof_youden_j": 0.3237,
+      "threshold_policy": "youden",
+      "decision_threshold": 0.5152,
+      "fit_seconds": 3.3
+    },
+    {
+      "name": "Decision Tree",
+      "tier": "benchmark",
+      "best_params": {
+        "max_depth": 4,
+        "min_samples_leaf": 10
+      },
+      "cv_roc_auc": 0.6813657017416944,
+      "oof_roc_auc": 0.6798488413959828,
+      "oof_pr_auc": 0.8067446231348345,
+      "oof_f1_at_f1_threshold": 0.8042484538854531,
+      "threshold_f1_max": 0.05,
+      "threshold_youden": 0.4953,
+      "oof_youden_j": 0.2728,
+      "threshold_policy": "youden",
+      "decision_threshold": 0.4953,
+      "fit_seconds": 3.1
+    },
+    {
+      "name": "Random Forest",
+      "tier": "advanced",
+      "best_params": {
+        "max_depth": 14,
+        "min_samples_leaf": 1
+      },
+      "cv_roc_auc": 0.7086909238190685,
+      "oof_roc_auc": 0.7052214335313634,
+      "oof_pr_auc": 0.8283250092392362,
+      "oof_f1_at_f1_threshold": 0.8067573135558302,
+      "threshold_f1_max": 0.3,
+      "threshold_youden": 0.5783,
+      "oof_youden_j": 0.3062,
+      "threshold_policy": "youden",
+      "decision_threshold": 0.5783,
+      "fit_seconds": 37.2
+    },
+    {
+      "name": "XGBoost",
+      "tier": "advanced",
+      "best_params": {
+        "max_depth": 3,
+        "min_child_weight": 1,
+        "reg_lambda": 5.0
+      },
+      "cv_roc_auc": 0.7090556107336259,
+      "oof_roc_auc": 0.7067656724753013,
+      "oof_pr_auc": 0.8312381053144832,
+      "oof_f1_at_f1_threshold": 0.8086489542114189,
+      "threshold_f1_max": 0.26,
+      "threshold_youden": 0.554,
+      "oof_youden_j": 0.309,
+      "threshold_policy": "youden",
+      "decision_threshold": 0.554,
+      "fit_seconds": 19.8
+    },
+    {
+      "name": "LightGBM",
+      "tier": "advanced",
+      "best_params": {
+        "min_child_samples": 30,
+        "num_leaves": 15
+      },
+      "cv_roc_auc": 0.6924477970728511,
+      "oof_roc_auc": 0.6914158225592528,
+      "oof_pr_auc": 0.8232597320869303,
+      "oof_f1_at_f1_threshold": 0.8057395143487859,
+      "threshold_f1_max": 0.165,
+      "threshold_youden": 0.5303,
+      "oof_youden_j": 0.2837,
+      "threshold_policy": "youden",
+      "decision_threshold": 0.5303,
+      "fit_seconds": 9.2
+    }
+  ],
+  "expanding_window_cv": [
+    {
+      "train_before": 1960,
+      "test_window": "1960-1969",
+      "n_train": 1619,
+      "n_test": 721,
+      "roc_auc": 0.7002269166351505,
+      "pr_auc": 0.8321197508263667
+    },
+    {
+      "train_before": 1970,
+      "test_window": "1970-1979",
+      "n_train": 2340,
+      "n_test": 836,
+      "roc_auc": 0.7280557703244109,
+      "pr_auc": 0.8437057910782204
+    },
+    {
+      "train_before": 1980,
+      "test_window": "1980-1989",
+      "n_train": 3176,
+      "n_test": 712,
+      "roc_auc": 0.7132530227280787,
+      "pr_auc": 0.8151030429498269
+    },
+    {
+      "train_before": 1990,
+      "test_window": "1990-1999",
+      "n_train": 3888,
+      "n_test": 559,
+      "roc_auc": 0.668111954195503,
+      "pr_auc": 0.7668533879472399
+    }
+  ],
+  "threshold_policy": "youden",
+  "test_metrics": {
+    "XGBoost": {
+      "n": 797,
+      "positive_rate": 0.6537,
+      "threshold": 0.554,
+      "roc_auc": 0.7132,
+      "pr_auc": 0.8328,
+      "f1": 0.6941,
+      "precision": 0.798,
+      "recall": 0.6142,
+      "accuracy": 0.6462,
+      "balanced_accuracy": 0.6604,
+      "brier_score": 0.2072,
+      "confusion_matrix": {
+        "tn": 195,
+        "fp": 81,
+        "fn": 201,
+        "tp": 320
+      }
+    },
+    "Logistic Regression": {
+      "n": 797,
+      "positive_rate": 0.6537,
+      "threshold": 0.5152,
+      "roc_auc": 0.7083,
+      "pr_auc": 0.8085,
+      "f1": 0.7574,
+      "precision": 0.7567,
+      "recall": 0.7582,
+      "accuracy": 0.6826,
+      "balanced_accuracy": 0.649,
+      "brier_score": 0.2066,
+      "confusion_matrix": {
+        "tn": 149,
+        "fp": 127,
+        "fn": 126,
+        "tp": 395
+      }
+    }
+  },
+  "test_metrics_at_f1_max_threshold": {
+    "XGBoost": {
+      "n": 797,
+      "positive_rate": 0.6537,
+      "threshold": 0.26,
+      "roc_auc": 0.7132,
+      "pr_auc": 0.8328,
+      "f1": 0.7922,
+      "precision": 0.668,
+      "recall": 0.9731,
+      "accuracy": 0.6662,
+      "balanced_accuracy": 0.53,
+      "brier_score": 0.2072,
+      "confusion_matrix": {
+        "tn": 24,
+        "fp": 252,
+        "fn": 14,
+        "tp": 507
+      }
+    },
+    "Logistic Regression": {
+      "n": 797,
+      "positive_rate": 0.6537,
+      "threshold": 0.27,
+      "roc_auc": 0.7083,
+      "pr_auc": 0.8085,
+      "f1": 0.7971,
+      "precision": 0.6826,
+      "recall": 0.9578,
+      "accuracy": 0.6813,
+      "balanced_accuracy": 0.5586,
+      "brier_score": 0.2066,
+      "confusion_matrix": {
+        "tn": 44,
+        "fp": 232,
+        "fn": 22,
+        "tp": 499
+      }
+    }
+  },
+  "explainability": {
+    "available": true,
+    "base_value": -0.0242,
+    "global_top20": [
+      {
+        "feature": "aboard",
+        "mean_abs_shap": 0.55411
+      },
+      {
+        "feature": "log_aboard",
+        "mean_abs_shap": 0.18817
+      },
+      {
+        "feature": "operator_category_Military",
+        "mean_abs_shap": 0.15454
+      },
+      {
+        "feature": "region_North America",
+        "mean_abs_shap": 0.10384
+      },
+      {
+        "feature": "year",
+        "mean_abs_shap": 0.09215
+      },
+      {
+        "feature": "route_legs_missing",
+        "mean_abs_shap": 0.08256
+      },
+      {
+        "feature": "operator_category_Commercial airline",
+        "mean_abs_shap": 0.065
+      },
+      {
+        "feature": "month",
+        "mean_abs_shap": 0.05203
+      },
+      {
+        "feature": "hour",
+        "mean_abs_shap": 0.05151
+      },
+      {
+        "feature": "manufacturer_bloc_Soviet/CIS transport",
+        "mean_abs_shap": 0.04311
+      },
+      {
+        "feature": "region_South America",
+        "mean_abs_shap": 0.04302
+      },
+      {
+        "feature": "has_registration",
+        "mean_abs_shap": 0.03546
+      },
+      {
+        "feature": "time_of_day_afternoon",
+        "mean_abs_shap": 0.033
+      },
+      {
+        "feature": "country_United States",
+        "mean_abs_shap": 0.02966
+      },
+      {
+        "feature": "has_flight_number",
+        "mean_abs_shap": 0.02547
+      },
+      {
+        "feature": "route_legs",
+        "mean_abs_shap": 0.02489
+      },
+      {
+        "feature": "manufacturer_Douglas",
+        "mean_abs_shap": 0.02368
+      },
+      {
+        "feature": "day_of_week",
+        "mean_abs_shap": 0.02294
+      },
+      {
+        "feature": "manufacturer_bloc_Other / historic",
+        "mean_abs_shap": 0.02261
+      },
+      {
+        "feature": "manufacturer_De Havilland Canada",
+        "mean_abs_shap": 0.02207
+      }
+    ],
+    "local_cases": {
+      "highest_risk": {
+        "date": "1999-02-12",
+        "operator": "Ameriflight",
+        "aircraft_type": "Beechcraft C99",
+        "location": "Near Bishop, California",
+        "aboard": 1.0,
+        "actual_no_survivors": 1,
+        "predicted_probability": 0.9267,
+        "base_value": -0.0242,
+        "top_drivers": [
+          {
+            "feature": "aboard",
+            "shap_value": 1.6562,
+            "feature_value": 1.0
+          },
+          {
+            "feature": "log_aboard",
+            "shap_value": 0.5696,
+            "feature_value": 0.693
+          },
+          {
+            "feature": "manufacturer_Beechcraft",
+            "shap_value": 0.3093,
+            "feature_value": 1.0
+          },
+          {
+            "feature": "year",
+            "shap_value": -0.2145,
+            "feature_value": 1999.0
+          },
+          {
+            "feature": "region_North America",
+            "shap_value": -0.0989,
+            "feature_value": 1.0
+          },
+          {
+            "feature": "route_legs_missing",
+            "shap_value": 0.0853,
+            "feature_value": 0.0
+          },
+          {
+            "feature": "hour",
+            "shap_value": 0.0828,
+            "feature_value": 10.0
+          },
+          {
+            "feature": "aboard_band_1-2",
+            "shap_value": 0.0739,
+            "feature_value": 1.0
+          }
+        ]
+      },
+      "lowest_risk": {
+        "date": "2000-05-25",
+        "operator": "Philippine Air Lines",
+        "aircraft_type": "Airbus A.330-301",
+        "location": "Near Manila, Philippines",
+        "aboard": 298.0,
+        "actual_no_survivors": 0,
+        "predicted_probability": 0.1435,
+        "base_value": -0.0242,
+        "top_drivers": [
+          {
+            "feature": "aboard",
+            "shap_value": -1.005,
+            "feature_value": 298.0
+          },
+          {
+            "feature": "country_Philippines",
+            "shap_value": -0.4823,
+            "feature_value": 1.0
+          },
+          {
+            "feature": "log_aboard",
+            "shap_value": -0.265,
+            "feature_value": 5.7
+          },
+          {
+            "feature": "has_construction_number",
+            "shap_value": 0.1476,
+            "feature_value": 0.0
+          },
+          {
+            "feature": "hour_missing",
+            "shap_value": -0.1235,
+            "feature_value": 1.0
+          },
+          {
+            "feature": "region_North America",
+            "shap_value": 0.0943,
+            "feature_value": 0.0
+          },
+          {
+            "feature": "operator_category_Military",
+            "shap_value": -0.0883,
+            "feature_value": 0.0
+          },
+          {
+            "feature": "year",
+            "shap_value": 0.0752,
+            "feature_value": 2000.0
+          }
+        ]
+      },
+      "most_uncertain": {
+        "date": "2003-09-20",
+        "operator": "Sundance Helicopters",
+        "aircraft_type": "Aerospatiale AS350BA",
+        "location": "Near Meadview, Arizona",
+        "aboard": 7.0,
+        "actual_no_survivors": 1,
+        "predicted_probability": 0.5,
+        "base_value": -0.0242,
+        "top_drivers": [
+          {
+            "feature": "aboard",
+            "shap_value": 0.2589,
+            "feature_value": 7.0
+          },
+          {
+            "feature": "region_North America",
+            "shap_value": -0.1923,
+            "feature_value": 1.0
+          },
+          {
+            "feature": "operator_category_Military",
+            "shap_value": -0.1035,
+            "feature_value": 0.0
+          },
+          {
+            "feature": "route_legs_missing",
+            "shap_value": 0.0992,
+            "feature_value": 0.0
+          },
+          {
+            "feature": "log_aboard",
+            "shap_value": 0.0951,
+            "feature_value": 2.079
+          },
+          {
+            "feature": "country_United States",
+            "shap_value": -0.0648,
+            "feature_value": 1.0
+          },
+          {
+            "feature": "route_legs",
+            "shap_value": 0.0446,
+            "feature_value": 1.0
+          },
+          {
+            "feature": "manufacturer_Aerospatiale/ATR",
+            "shap_value": 0.0394,
+            "feature_value": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "leakage_stress_test": {
+    "available": true,
+    "narrative_features_tested": 16,
+    "production_test_roc_auc": 0.7132,
+    "with_narrative_test_roc_auc": 0.7394,
+    "uplift": 0.0261,
+    "verdict": "Narrative features are excluded from production. The uplift they produce is not usable skill: the Summary is authored after the investigation and states the outcome, so it is unavailable at scoring time and contaminated by the label."
+  },
+  "drift_baseline": {
+    "reference": "training partition (1908-1996)",
+    "current": "out-of-time test partition (1997-2009)",
+    "thresholds": {
+      "stable": "<0.10",
+      "moderate": "0.10-0.25",
+      "material": ">0.25"
+    },
+    "features": [
+      {
+        "feature": "aboard",
+        "psi_train_vs_test": 0.1404,
+        "status": "moderate shift",
+        "alertable": true
+      },
+      {
+        "feature": "year",
+        "psi_train_vs_test": 12.6864,
+        "status": "not monitored (disjoint by split design)",
+        "alertable": false
+      },
+      {
+        "feature": "hour",
+        "psi_train_vs_test": 0.0772,
+        "status": "stable",
+        "alertable": true
+      },
+      {
+        "feature": "route_legs",
+        "psi_train_vs_test": 0.0264,
+        "status": "stable",
+        "alertable": true
+      },
+      {
+        "feature": "has_flight_number",
+        "psi_train_vs_test": 0.0604,
+        "status": "stable",
+        "alertable": true
+      },
+      {
+        "feature": "over_water",
+        "psi_train_vs_test": 0.0241,
+        "status": "stable",
+        "alertable": true
+      },
+      {
+        "feature": "operator_category",
+        "psi_train_vs_test": 0.1258,
+        "status": "moderate shift",
+        "alertable": true
+      },
+      {
+        "feature": "manufacturer_bloc",
+        "psi_train_vs_test": 0.3346,
+        "status": "material shift",
+        "alertable": true
+      },
+      {
+        "feature": "region",
+        "psi_train_vs_test": 0.1721,
+        "status": "moderate shift",
+        "alertable": true
+      },
+      {
+        "feature": "time_of_day",
+        "psi_train_vs_test": 0.6652,
+        "status": "material shift",
+        "alertable": true
+      },
+      {
+        "feature": "aboard_band",
+        "psi_train_vs_test": 0.1348,
+        "status": "moderate shift",
+        "alertable": true
+      }
+    ],
+    "n_material_shifts": 2,
+    "n_moderate_shifts": 4
+  },
+  "descriptive_insights": {
+    "coverage": {
+      "occurrences": 5244,
+      "period": [
+        "1908-09-17",
+        "2009-06-08"
+      ],
+      "total_aboard": 144551,
+      "total_onboard_fatalities": 105358,
+      "total_ground_fatalities": 8361,
+      "overall_survival_rate": 0.2711,
+      "no_survivor_share": 0.6697
+    },
+    "by_decade": [
+      {
+        "decade": 1900,
+        "crashes": 1,
+        "aboard": 2.0,
+        "fatalities": 1.0,
+        "ground_fatalities": 0.0,
+        "no_survivor_rate": 0.0,
+        "survival_rate": 0.5,
+        "mean_aboard": 2.0
+      },
+      {
+        "decade": 1910,
+        "crashes": 26,
+        "aboard": 419.0,
+        "fatalities": 392.0,
+        "ground_fatalities": 0.0,
+        "no_survivor_rate": 0.8846,
+        "survival_rate": 0.0644,
+        "mean_aboard": 16.1154
+      },
+      {
+        "decade": 1920,
+        "crashes": 178,
+        "aboard": 761.0,
+        "fatalities": 633.0,
+        "ground_fatalities": 6.0,
+        "no_survivor_rate": 0.7921,
+        "survival_rate": 0.1682,
+        "mean_aboard": 4.2753
+      },
+      {
+        "decade": 1930,
+        "crashes": 318,
+        "aboard": 2326.0,
+        "fatalities": 1845.0,
+        "ground_fatalities": 89.0,
+        "no_survivor_rate": 0.7201,
+        "survival_rate": 0.2068,
+        "mean_aboard": 7.3145
+      },
+      {
+        "decade": 1940,
+        "crashes": 501,
+        "aboard": 9634.0,
+        "fatalities": 7920.0,
+        "ground_fatalities": 281.0,
+        "no_survivor_rate": 0.6687,
+        "survival_rate": 0.1779,
+        "mean_aboard": 19.2295
+      },
+      {
+        "decade": 1950,
+        "crashes": 595,
+        "aboard": 14070.0,
+        "fatalities": 11058.0,
+        "ground_fatalities": 178.0,
+        "no_survivor_rate": 0.6387,
+        "survival_rate": 0.2141,
+        "mean_aboard": 23.6471
+      },
+      {
+        "decade": 1960,
+        "crashes": 721,
+        "aboard": 21045.0,
+        "fatalities": 16619.0,
+        "ground_fatalities": 520.0,
+        "no_survivor_rate": 0.6907,
+        "survival_rate": 0.2103,
+        "mean_aboard": 29.1886
+      },
+      {
+        "decade": 1970,
+        "crashes": 836,
+        "aboard": 28158.0,
+        "fatalities": 21125.0,
+        "ground_fatalities": 278.0,
+        "no_survivor_rate": 0.6615,
+        "survival_rate": 0.2498,
+        "mean_aboard": 33.6818
+      },
+      {
+        "decade": 1980,
+        "crashes": 712,
+        "aboard": 26361.0,
+        "fatalities": 17841.0,
+        "ground_fatalities": 379.0,
+        "no_survivor_rate": 0.6657,
+        "survival_rate": 0.3232,
+        "mean_aboard": 37.0239
+      },
+      {
+        "decade": 1990,
+        "crashes": 774,
+        "aboard": 25769.0,
+        "fatalities": 16882.0,
+        "ground_fatalities": 590.0,
+        "no_survivor_rate": 0.646,
+        "survival_rate": 0.3449,
+        "mean_aboard": 33.2933
+      },
+      {
+        "decade": 2000,
+        "crashes": 582,
+        "aboard": 16006.0,
+        "fatalities": 11042.0,
+        "ground_fatalities": 6040.0,
+        "no_survivor_rate": 0.6512,
+        "survival_rate": 0.3101,
+        "mean_aboard": 27.5017
+      }
+    ],
+    "by_phase_of_flight": [
+      {
+        "primary_phase": "takeoff",
+        "occurrences": 858,
+        "fatalities": 22260.0,
+        "aboard": 28948.0,
+        "no_survivor_rate": 0.6422,
+        "fatality_rate": 0.769
+      },
+      {
+        "primary_phase": "approach",
+        "occurrences": 771,
+        "fatalities": 18518.0,
+        "aboard": 22315.0,
+        "no_survivor_rate": 0.6654,
+        "fatality_rate": 0.8298
+      },
+      {
+        "primary_phase": "landing",
+        "occurrences": 669,
+        "fatalities": 15524.0,
+        "aboard": 31713.0,
+        "no_survivor_rate": 0.3483,
+        "fatality_rate": 0.4895
+      },
+      {
+        "primary_phase": "cruise",
+        "occurrences": 363,
+        "fatalities": 6209.0,
+        "aboard": 7183.0,
+        "no_survivor_rate": 0.854,
+        "fatality_rate": 0.8644
+      },
+      {
+        "primary_phase": "climb",
+        "occurrences": 62,
+        "fatalities": 1080.0,
+        "aboard": 1287.0,
+        "no_survivor_rate": 0.6129,
+        "fatality_rate": 0.8392
+      },
+      {
+        "primary_phase": "ground",
+        "occurrences": 29,
+        "fatalities": 337.0,
+        "aboard": 1121.0,
+        "no_survivor_rate": 0.5862,
+        "fatality_rate": 0.3006
+      }
+    ],
+    "by_cause": {
+      "weather": {
+        "share_of_documented_occurrences": 0.2553,
+        "no_survivor_rate": 0.6567,
+        "occurrences": 1241
+      },
+      "mechanical": {
+        "share_of_documented_occurrences": 0.1181,
+        "no_survivor_rate": 0.5854,
+        "occurrences": 574
+      },
+      "human_error": {
+        "share_of_documented_occurrences": 0.1029,
+        "no_survivor_rate": 0.604,
+        "occurrences": 500
+      },
+      "fire": {
+        "share_of_documented_occurrences": 0.1181,
+        "no_survivor_rate": 0.5801,
+        "occurrences": 574
+      },
+      "fuel": {
+        "share_of_documented_occurrences": 0.0214,
+        "no_survivor_rate": 0.4423,
+        "occurrences": 104
+      },
+      "hostile_action": {
+        "share_of_documented_occurrences": 0.0381,
+        "no_survivor_rate": 0.8,
+        "occurrences": 185
+      },
+      "midair": {
+        "share_of_documented_occurrences": 0.0218,
+        "no_survivor_rate": 0.7642,
+        "occurrences": 106
+      },
+      "terrain": {
+        "share_of_documented_occurrences": 0.0605,
+        "no_survivor_rate": 0.8435,
+        "occurrences": 294
+      }
+    },
+    "by_operator_category": [
+      {
+        "operator_category": "Air taxi",
+        "occurrences": 378,
+        "fatalities": 1407.0,
+        "aboard": 1640.0,
+        "no_survivor_rate": 0.7778,
+        "fatality_rate": 0.8579
+      },
+      {
+        "operator_category": "Cargo / mail",
+        "occurrences": 85,
+        "fatalities": 393.0,
+        "aboard": 480.0,
+        "no_survivor_rate": 0.8235,
+        "fatality_rate": 0.8188
+      },
+      {
+        "operator_category": "Charter",
+        "occurrences": 70,
+        "fatalities": 1061.0,
+        "aboard": 1325.0,
+        "no_survivor_rate": 0.6714,
+        "fatality_rate": 0.8008
+      },
+      {
+        "operator_category": "Commercial airline",
+        "occurrences": 3881,
+        "fatalities": 83115.0,
+        "aboard": 119896.0,
+        "no_survivor_rate": 0.6333,
+        "fatality_rate": 0.6932
+      },
+      {
+        "operator_category": "Military",
+        "occurrences": 760,
+        "fatalities": 18957.0,
+        "aboard": 20734.0,
+        "no_survivor_rate": 0.7737,
+        "fatality_rate": 0.9143
+      },
+      {
+        "operator_category": "Private",
+        "occurrences": 52,
+        "fatalities": 269.0,
+        "aboard": 307.0,
+        "no_survivor_rate": 0.8269,
+        "fatality_rate": 0.8762
+      },
+      {
+        "operator_category": "Unknown",
+        "occurrences": 18,
+        "fatalities": 156.0,
+        "aboard": 169.0,
+        "no_survivor_rate": 0.6667,
+        "fatality_rate": 0.9231
+      }
+    ],
+    "by_manufacturer": [
+      {
+        "manufacturer": "Douglas",
+        "occurrences": 974,
+        "fatalities": 16618.0,
+        "aboard": 20422.0,
+        "no_survivor_rate": 0.653,
+        "fatality_rate": 0.8137
+      },
+      {
+        "manufacturer": "Boeing",
+        "occurrences": 372,
+        "fatalities": 18614.0,
+        "aboard": 28904.0,
+        "no_survivor_rate": 0.578,
+        "fatality_rate": 0.644
+      },
+      {
+        "manufacturer": "Lockheed",
+        "occurrences": 336,
+        "fatalities": 7655.0,
+        "aboard": 9801.0,
+        "no_survivor_rate": 0.7262,
+        "fatality_rate": 0.781
+      },
+      {
+        "manufacturer": "Cessna",
+        "occurrences": 289,
+        "fatalities": 1275.0,
+        "aboard": 1475.0,
+        "no_survivor_rate": 0.7993,
+        "fatality_rate": 0.8644
+      },
+      {
+        "manufacturer": "Antonov",
+        "occurrences": 247,
+        "fatalities": 6161.0,
+        "aboard": 7166.0,
+        "no_survivor_rate": 0.6923,
+        "fatality_rate": 0.8598
+      },
+      {
+        "manufacturer": "Beechcraft",
+        "occurrences": 163,
+        "fatalities": 1051.0,
+        "aboard": 1146.0,
+        "no_survivor_rate": 0.8221,
+        "fatality_rate": 0.9171
+      },
+      {
+        "manufacturer": "De Havilland Canada",
+        "occurrences": 159,
+        "fatalities": 1648.0,
+        "aboard": 2266.0,
+        "no_survivor_rate": 0.5535,
+        "fatality_rate": 0.7273
+      },
+      {
+        "manufacturer": "De Havilland",
+        "occurrences": 141,
+        "fatalities": 1249.0,
+        "aboard": 1467.0,
+        "no_survivor_rate": 0.7376,
+        "fatality_rate": 0.8514
+      },
+      {
+        "manufacturer": "Curtiss",
+        "occurrences": 133,
+        "fatalities": 1856.0,
+        "aboard": 2389.0,
+        "no_survivor_rate": 0.7143,
+        "fatality_rate": 0.7769
+      },
+      {
+        "manufacturer": "Fokker",
+        "occurrences": 132,
+        "fatalities": 2666.0,
+        "aboard": 3919.0,
+        "no_survivor_rate": 0.5303,
+        "fatality_rate": 0.6803
+      },
+      {
+        "manufacturer": "Piper",
+        "occurrences": 128,
+        "fatalities": 576.0,
+        "aboard": 663.0,
+        "no_survivor_rate": 0.7656,
+        "fatality_rate": 0.8688
+      },
+      {
+        "manufacturer": "McDonnell Douglas",
+        "occurrences": 124,
+        "fatalities": 6853.0,
+        "aboard": 12988.0,
+        "no_survivor_rate": 0.4758,
+        "fatality_rate": 0.5276
+      },
+      {
+        "manufacturer": "Ilyushin",
+        "occurrences": 96,
+        "fatalities": 4547.0,
+        "aboard": 5149.0,
+        "no_survivor_rate": 0.75,
+        "fatality_rate": 0.8831
+      },
+      {
+        "manufacturer": "Tupolev",
+        "occurrences": 95,
+        "fatalities": 5773.0,
+        "aboard": 7605.0,
+        "no_survivor_rate": 0.6316,
+        "fatality_rate": 0.7591
+      },
+      {
+        "manufacturer": "Vickers",
+        "occurrences": 95,
+        "fatalities": 2281.0,
+        "aboard": 2674.0,
+        "no_survivor_rate": 0.7053,
+        "fatality_rate": 0.853
+      },
+      {
+        "manufacturer": "Britten-Norman",
+        "occurrences": 86,
+        "fatalities": 511.0,
+        "aboard": 655.0,
+        "no_survivor_rate": 0.6512,
+        "fatality_rate": 0.7802
+      },
+      {
+        "manufacturer": "Convair",
+        "occurrences": 86,
+        "fatalities": 1577.0,
+        "aboard": 2572.0,
+        "no_survivor_rate": 0.4419,
+        "fatality_rate": 0.6131
+      },
+      {
+        "manufacturer": "Junkers",
+        "occurrences": 84,
+        "fatalities": 571.0,
+        "aboard": 732.0,
+        "no_survivor_rate": 0.7024,
+        "fatality_rate": 0.7801
+      },
+      {
+        "manufacturer": "Fairchild",
+        "occurrences": 81,
+        "fatalities": 1884.0,
+        "aboard": 2090.0,
+        "no_survivor_rate": 0.7407,
+        "fatality_rate": 0.9014
+      },
+      {
+        "manufacturer": "Bell",
+        "occurrences": 62,
+        "fatalities": 482.0,
+        "aboard": 522.0,
+        "no_survivor_rate": 0.8065,
+        "fatality_rate": 0.9234
+      },
+      {
+        "manufacturer": "Embraer",
+        "occurrences": 61,
+        "fatalities": 644.0,
+        "aboard": 826.0,
+        "no_survivor_rate": 0.6557,
+        "fatality_rate": 0.7797
+      },
+      {
+        "manufacturer": "Learjet",
+        "occurrences": 60,
+        "fatalities": 231.0,
+        "aboard": 253.0,
+        "no_survivor_rate": 0.8333,
+        "fatality_rate": 0.913
+      },
+      {
+        "manufacturer": "Yakovlev",
+        "occurrences": 50,
+        "fatalities": 1423.0,
+        "aboard": 1862.0,
+        "no_survivor_rate": 0.64,
+        "fatality_rate": 0.7642
+      },
+      {
+        "manufacturer": "Short",
+        "occurrences": 50,
+        "fatalities": 600.0,
+        "aboard": 891.0,
+        "no_survivor_rate": 0.5,
+        "fatality_rate": 0.6734
+      },
+      {
+        "manufacturer": "Sikorsky",
+        "occurrences": 48,
+        "fatalities": 719.0,
+        "aboard": 907.0,
+        "no_survivor_rate": 0.5,
+        "fatality_rate": 0.7927
+      },
+      {
+        "manufacturer": "Avro",
+        "occurrences": 48,
+        "fatalities": 658.0,
+        "aboard": 769.0,
+        "no_survivor_rate": 0.7292,
+        "fatality_rate": 0.8557
+      },
+      {
+        "manufacturer": "Consolidated",
+        "occurrences": 43,
+        "fatalities": 632.0,
+        "aboard": 734.0,
+        "no_survivor_rate": 0.6744,
+        "fatality_rate": 0.861
+      },
+      {
+        "manufacturer": "Mil",
+        "occurrences": 41,
+        "fatalities": 1102.0,
+        "aboard": 1174.0,
+        "no_survivor_rate": 0.7317,
+        "fatality_rate": 0.9387
+      }
+    ],
+    "deadliest_occurrences": [
+      {
+        "date": "1977-03-27",
+        "operator": "Pan American World Airways / KLM",
+        "aircraft_type": "Boeing B-747-121 / Boeing B-747-206B",
+        "location": "Tenerife, Canary Islands",
+        "aboard": 644.0,
+        "fatalities": 583.0,
+        "ground": 0.0
+      },
+      {
+        "date": "1985-08-12",
+        "operator": "Japan Air Lines",
+        "aircraft_type": "Boeing B-747-SR46",
+        "location": "Mt. Osutaka, near Ueno Village, Japan",
+        "aboard": 524.0,
+        "fatalities": 520.0,
+        "ground": 0.0
+      },
+      {
+        "date": "1996-11-12",
+        "operator": "Saudi Arabian Airlines / Kazastan Airlines",
+        "aircraft_type": "Boeing B-747-168B / Ilyushin IL-76TD",
+        "location": "Near Charkhidadri, India",
+        "aboard": 349.0,
+        "fatalities": 349.0,
+        "ground": 0.0
+      },
+      {
+        "date": "1974-03-03",
+        "operator": "Turkish Airlines (THY)",
+        "aircraft_type": "McDonnell Douglas DC-10-10",
+        "location": "Near Ermenonville, France",
+        "aboard": 346.0,
+        "fatalities": 346.0,
+        "ground": 0.0
+      },
+      {
+        "date": "1985-06-23",
+        "operator": "Air India",
+        "aircraft_type": "Boeing B-747-237B",
+        "location": "AtlantiOcean, 110 miles West of Ireland",
+        "aboard": 329.0,
+        "fatalities": 329.0,
+        "ground": 0.0
+      },
+      {
+        "date": "1980-08-19",
+        "operator": "Saudi Arabian Airlines",
+        "aircraft_type": "Lockheed 1011-200 TriStar",
+        "location": "Near Riyadh, Saudi Arabia",
+        "aboard": 301.0,
+        "fatalities": 301.0,
+        "ground": 0.0
+      },
+      {
+        "date": "1988-07-03",
+        "operator": "Iran Air",
+        "aircraft_type": "Airbus A300B2-203",
+        "location": "Over the Persian Gulf, near Bandar Abbas, Iran",
+        "aboard": 290.0,
+        "fatalities": 290.0,
+        "ground": 0.0
+      },
+      {
+        "date": "2003-02-19",
+        "operator": "Military - IslamiRevolution's Guards Corps",
+        "aircraft_type": "Ilyushin Il-76MD",
+        "location": "Near Shahdad, Iran",
+        "aboard": 275.0,
+        "fatalities": 275.0,
+        "ground": 0.0
+      },
+      {
+        "date": "1979-05-25",
+        "operator": "American Airlines",
+        "aircraft_type": "McDonnell Douglas DC-10-10",
+        "location": "Chicago O'Hare, Illinois",
+        "aboard": 271.0,
+        "fatalities": 271.0,
+        "ground": 2.0
+      },
+      {
+        "date": "1983-09-01",
+        "operator": "Korean Airlines",
+        "aircraft_type": "Boeing B-747-230B",
+        "location": "Near Sakhalin Island, Russia",
+        "aboard": 269.0,
+        "fatalities": 269.0,
+        "ground": 0.0
+      }
+    ]
+  }
+}

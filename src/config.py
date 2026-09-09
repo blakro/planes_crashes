@@ -84,6 +84,17 @@ RANDOM_STATE = 42
 CV_FOLDS = 5
 
 # --------------------------------------------------------------------------- #
+# Operating point
+# --------------------------------------------------------------------------- #
+# With a 67% positive prevalence, maximising F1 degenerates: it pushes the
+# cut-off down until the model predicts "no survivors" for nearly every
+# occurrence (recall ~0.99, balanced accuracy ~0.52), which discriminates
+# nothing while scoring well on F1. Youden's J (max TPR - FPR) is scored
+# symmetrically across both classes and is the reported operating point.
+# Both are computed and both are reported; only this one is used.
+THRESHOLD_POLICY = "youden"
+
+# --------------------------------------------------------------------------- #
 # Feature groups
 # --------------------------------------------------------------------------- #
 # Columns that encode the outcome and must never reach a model.

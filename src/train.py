@@ -38,7 +38,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
-    average_precision_score, f1_score, roc_auc_score,
+    average_precision_score, f1_score, roc_auc_score, roc_curve,
 )
 from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_predict
 from sklearn.pipeline import Pipeline
@@ -223,6 +223,24 @@ def best_f1_threshold(y_true: np.ndarray, y_score: np.ndarray) -> tuple[float, f
     return float(grid[best]), float(scores[best])
 
 
+def youden_threshold(y_true: np.ndarray, y_score: np.ndarray) -> tuple[float, float]:
+    """Cut-off maximising Youden's J = sensitivity + specificity - 1.
+
+    F1 ignores true negatives, so at this dataset's 67% prevalence the F1-optimal
+    cut-off collapses towards "predict positive for everything" — high F1, no
+    discrimination. J weights both classes, so it yields an operating point that
+    actually separates them, and it is what ``config.THRESHOLD_POLICY`` selects.
+    """
+    false_positive, true_positive, cuts = roc_curve(y_true, y_score)
+    j = true_positive - false_positive
+    best = int(np.argmax(j))
+    cut = float(cuts[best])
+    # roc_curve prepends an infinite threshold for the all-negative corner.
+    if not np.isfinite(cut):
+        cut = 1.0
+    return cut, float(j[best])
+
+
 # --------------------------------------------------------------------------- #
 # Training
 # --------------------------------------------------------------------------- #
@@ -264,7 +282,9 @@ def train_all(train_df: pd.DataFrame) -> tuple[dict, pd.DataFrame]:
         # threshold choice and the honest in-sample-family metrics.
         oof = cross_val_predict(fitted, X, y, cv=cv,
                                 method="predict_proba", n_jobs=N_JOBS)[:, 1]
-        threshold, oof_f1 = best_f1_threshold(y, oof)
+        f1_cut, oof_f1 = best_f1_threshold(y, oof)
+        youden_cut, oof_j = youden_threshold(y, oof)
+        threshold = youden_cut if config.THRESHOLD_POLICY == "youden" else f1_cut
 
         record = {
             "name": name,
@@ -273,16 +293,20 @@ def train_all(train_df: pd.DataFrame) -> tuple[dict, pd.DataFrame]:
             "cv_roc_auc": cv_auc if not np.isnan(cv_auc) else float(roc_auc_score(y, oof)),
             "oof_roc_auc": float(roc_auc_score(y, oof)),
             "oof_pr_auc": float(average_precision_score(y, oof)),
-            "oof_f1_at_threshold": oof_f1,
-            "decision_threshold": threshold,
+            "oof_f1_at_f1_threshold": oof_f1,
+            "threshold_f1_max": round(f1_cut, 4),
+            "threshold_youden": round(youden_cut, 4),
+            "oof_youden_j": round(oof_j, 4),
+            "threshold_policy": config.THRESHOLD_POLICY,
+            "decision_threshold": round(threshold, 4),
             "fit_seconds": round(time.time() - started, 1),
         }
         results[name] = {**record, "pipeline": fitted, "oof_scores": oof}
         rows.append(record)
         LOGGER.info(
-            "%-26s tier=%-9s CV ROC-AUC=%.4f  OOF PR-AUC=%.4f  F1=%.4f @ t=%.2f  (%.1fs)",
+            "%-26s tier=%-9s CV ROC-AUC=%.4f  OOF PR-AUC=%.4f  J=%.4f @ t=%.2f  (%.1fs)",
             name, spec["tier"], record["cv_roc_auc"], record["oof_pr_auc"],
-            oof_f1, threshold, record["fit_seconds"],
+            oof_j, threshold, record["fit_seconds"],
         )
 
     return results, pd.DataFrame(rows)
@@ -367,6 +391,7 @@ def run(features_path: Path | None = None) -> dict:
         },
         "cv": {"scheme": f"StratifiedKFold(n_splits={config.CV_FOLDS}, shuffle=True)",
                "random_state": config.RANDOM_STATE},
+        "threshold_policy": config.THRESHOLD_POLICY,
         "leaderboard": leaderboard.to_dict(orient="records"),
         "champion": champion,
         "benchmark": challenger,

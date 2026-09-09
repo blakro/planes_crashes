@@ -465,7 +465,11 @@ def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     df = df[derivable].copy()
     df[config.TARGET] = (df["fatalities"] == df["aboard"]).astype(int)
 
-    df = df.sort_values("date").reset_index(drop=True)
+    # Stable sort: pandas defaults to quicksort, which reorders same-date
+    # records run to run. That is invisible in the data but shifts the CV
+    # fold assignment and makes cross-validated scores irreproducible, so
+    # ties must keep their original order in the source file.
+    df = df.sort_values("date", kind="mergesort").reset_index(drop=True)
 
     report["clean_rows"] = int(len(df))
     report["date_min"] = str(df["date"].min().date())

@@ -1,5 +1,0 @@
-2026-09-09 12:26:43,456 | INFO    | Out-of-time split at 1997: train=4447 (1908-1996), test=797 (1997-2009)
-2026-09-09 12:26:43,457 | INFO    | Positive rate  train=0.673  test=0.654
-2026-09-09 12:26:50,611 | INFO    | Baseline (majority class)  tier=baseline  CV ROC-AUC=0.4996  OOF PR-AUC=0.6724  F1=0.8042 @ t=0.05  (6.9s)
-2026-09-09 12:26:55,769 | INFO    | Logistic Regression        tier=benchmark CV ROC-AUC=0.7124  OOF PR-AUC=0.8209  F1=0.8091 @ t=0.26  (5.2s)
-2026-09-09 12:27:00,232 | INFO    | Decision Tree              tier=benchmark CV ROC-AUC=0.6798  OOF PR-AUC=0.8069  F1=0.8042 @ t=0.05  (4.5s)

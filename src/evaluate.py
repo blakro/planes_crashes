@@ -351,6 +351,13 @@ def population_stability_index(expected: pd.Series, actual: pd.Series,
     return float(np.sum((actual_share - expected_share) * np.log(actual_share / expected_share)))
 
 
+# Under an out-of-time split the calendar features are disjoint between the two
+# partitions *by construction*, so their PSI is arbitrarily large and says
+# nothing about drift. They are computed for completeness and flagged, never
+# alerted on.
+STRUCTURALLY_SHIFTED = {"year", "decade"}
+
+
 def drift_baseline(train_df: pd.DataFrame, test_df: pd.DataFrame) -> dict:
     monitored = [
         "aboard", "year", "hour", "route_legs", "has_flight_number",
@@ -362,15 +369,29 @@ def drift_baseline(train_df: pd.DataFrame, test_df: pd.DataFrame) -> dict:
         if column not in train_df.columns:
             continue
         psi = population_stability_index(train_df[column], test_df[column])
+        if column in STRUCTURALLY_SHIFTED:
+            status = "not monitored (disjoint by split design)"
+        elif psi < 0.10:
+            status = "stable"
+        elif psi < 0.25:
+            status = "moderate shift"
+        else:
+            status = "material shift"
         rows.append({
             "feature": column,
             "psi_train_vs_test": round(psi, 4) if np.isfinite(psi) else None,
-            "status": ("stable" if psi < 0.10 else
-                       "moderate shift" if psi < 0.25 else "material shift"),
+            "status": status,
+            "alertable": column not in STRUCTURALLY_SHIFTED,
         })
-    return {"reference": "training partition", "current": "out-of-time test partition",
-            "thresholds": {"stable": "<0.10", "moderate": "0.10-0.25", "material": ">0.25"},
-            "features": rows}
+    alertable = [r for r in rows if r["alertable"]]
+    return {
+        "reference": "training partition (1908-1996)",
+        "current": "out-of-time test partition (1997-2009)",
+        "thresholds": {"stable": "<0.10", "moderate": "0.10-0.25", "material": ">0.25"},
+        "features": rows,
+        "n_material_shifts": sum(1 for r in alertable if r["status"] == "material shift"),
+        "n_moderate_shifts": sum(1 for r in alertable if r["status"] == "moderate shift"),
+    }
 
 
 # --------------------------------------------------------------------------- #
@@ -498,7 +519,9 @@ def run() -> dict:
     y_test = test_df[config.TARGET].to_numpy()
     feat.assert_no_leakage(list(X_test.columns))
 
-    thresholds = {row["name"]: row["decision_threshold"] for row in training["leaderboard"]}
+    leaderboard_by_name = {row["name"]: row for row in training["leaderboard"]}
+    thresholds = {name: row["decision_threshold"]
+                  for name, row in leaderboard_by_name.items()}
     scores = {
         champion_name: champion.predict_proba(X_test)[:, 1],
         benchmark_name: benchmark.predict_proba(X_test)[:, 1],
@@ -508,6 +531,16 @@ def run() -> dict:
     test_metrics = {
         name: classification_report(y_test, score, thresholds[name])
         for name, score in scores.items()
+    }
+
+    # The rejected operating point, scored on the same predictions, so the
+    # dossier can show *why* F1-maximisation was not adopted.
+    alternative_metrics = {
+        name: classification_report(
+            y_test, score, leaderboard_by_name[name]["threshold_f1_max"]
+        )
+        for name, score in scores.items()
+        if "threshold_f1_max" in leaderboard_by_name[name]
     }
     for name, metrics in test_metrics.items():
         LOGGER.info("%-22s ROC-AUC=%.4f  PR-AUC=%.4f  F1=%.4f  recall=%.4f",
@@ -541,7 +574,9 @@ def run() -> dict:
         "split": training["split"],
         "cv_leaderboard": training["leaderboard"],
         "expanding_window_cv": training["expanding_window_cv"],
+        "threshold_policy": training.get("threshold_policy"),
         "test_metrics": test_metrics,
+        "test_metrics_at_f1_max_threshold": alternative_metrics,
         "explainability": explainability,
         "leakage_stress_test": leakage,
         "drift_baseline": drift,

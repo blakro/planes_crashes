@@ -64,7 +64,7 @@ docs/
 reports/
   figures/      ROC/PR, calibration, confusion, SHAP, historical trends
   metrics/      training_summary.json, evaluation_report.json, cv_leaderboard.csv
-  models/       fitted pipelines (joblib)
+  models/       fitted pipelines (joblib) — not committed, see below
 tests/          pytest suite, including dedicated leakage controls
 ```
 
@@ -88,6 +88,12 @@ Or `make all` for the full pipeline, `make test` for the suite.
 
 Every stage is idempotent and writes its outputs to disk, so any stage can be
 re-run on its own. `python -m src.download_data --force` refetches the raw file.
+
+The fitted model binaries under `reports/models/` are **not committed** — `make
+train` regenerates them, and the pipeline is bit-for-bit reproducible (identical
+CV scores to 8 decimal places across runs). The metrics JSON and figures under
+`reports/` are committed and are the evidence base every number in the
+documentation is drawn from.
 
 ---
 

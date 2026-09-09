@@ -165,3 +165,23 @@ def test_real_dataset_is_the_historical_register(real_clean_data):
 def test_real_dataset_geography_is_almost_fully_resolved(real_clean_data):
     unresolved = (real_clean_data["region"] == "Other/Unknown").mean()
     assert unresolved < 0.02, f"{unresolved:.1%} of locations unresolved"
+
+
+def test_clean_is_byte_reproducible(raw_like_frame):
+    """Same input must give the same row order, every run.
+
+    ``sort_values`` defaults to a non-stable quicksort, so records sharing a
+    date used to come out in a different order run to run. Nothing about the
+    data changed, but the CV fold assignment did, which made every
+    cross-validated score irreproducible. Ties must keep their source order.
+    """
+    duplicated_dates = raw_like_frame.copy()
+    duplicated_dates["Date"] = ["01/01/1990"] * len(duplicated_dates)
+    duplicated_dates["Aboard"] = [10.0, 20.0, 30.0, 40.0, 50.0]
+    duplicated_dates["Fatalities"] = [1.0, 20.0, 3.0, 40.0, 5.0]
+
+    first, _ = dp.clean(duplicated_dates)
+    second, _ = dp.clean(duplicated_dates)
+    pd.testing.assert_frame_equal(first, second)
+    # And the order is the source order, not an arbitrary permutation.
+    assert first["aboard"].tolist() == [10.0, 20.0, 30.0, 40.0, 50.0]
