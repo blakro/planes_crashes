@@ -230,7 +230,7 @@ Youden's J (sensitivity + specificity − 1) scores both classes symmetrically a
 
 XGBoost is designated champion as the best *advanced* model on CV ROC-AUC; Logistic Regression is the benchmark. Both are carried to test.
 
-**Champion selection is not robust, and validation flags it.** XGBoost leads Random Forest by **0.0004** CV ROC-AUC — roughly a thousandth of the metric's own sampling error at n=4,447. During development, a change to a tie-breaking sort order (Section 4.6) was enough to flip the designation between the two. Nothing of substance distinguishes them. The selection rule is documented and applied consistently, but **no weight should be placed on which advanced model "won"**, and the Section 8 recommendation deliberately does not depend on it.
+**Champion selection is not robust, and validation flags it.** XGBoost leads Random Forest by **0.0004** CV ROC-AUC — roughly a thousandth of the metric's own sampling error at n=4,447. During development, a change to a tie-breaking sort order (Section 4.7) was enough to flip the designation between the two. Nothing of substance distinguishes them. The selection rule is documented and applied consistently, but **no weight should be placed on which advanced model "won"**, and the Section 8 recommendation deliberately does not depend on it.
 
 Note also that the **benchmark posts the highest cross-validated ROC-AUC of any model in the table** (0.7119). Only on PR-AUC do the ensembles lead.
 
@@ -313,7 +313,28 @@ Performance is **stable across five independent eras**: ROC-AUC 0.668–0.728, s
 
 Two observations. More training data does **not** improve later windows — consistent with Section 3.9, the ceiling is the signal, not the sample. And the weakest window (1990s, 0.668) is the one whose fleet most resembles the test era, which argues for treating 0.713 as the optimistic end of the plausible range rather than the expectation.
 
-### 4.6 Reproducibility
+### 4.6 Calibration
+
+![Calibration](../reports/figures/calibration.png)
+
+| Model | Brier score | vs no-skill (0.2264) |
+|---|---|---|
+| XGBoost (champion) | 0.2072 | −0.0192 |
+| Logistic Regression (benchmark) | 0.2066 | −0.0198 |
+
+Against the 0.2264 no-skill reference at this base rate, both models improve
+the Brier score by roughly 0.019 — a modest gain, and the benchmark is
+marginally the better calibrated of the two. Both track the diagonal reasonably
+through the mid range and are least reliable in the tails, where support is
+thinnest and where — per Section 4.4 — the model's predictions are also most
+extreme.
+
+**Predicted probabilities are adequate for ranking and marginal for pricing.**
+Any use requiring absolute probabilities rather than an ordering should first
+apply isotonic or Platt recalibration on a held-out period (condition 6,
+Section 8).
+
+### 4.7 Reproducibility
 
 The pipeline is bit-for-bit reproducible: two consecutive `python -m src.train` runs produce identical CV scores to 8 decimal places and identical thresholds for all six models.
 
@@ -478,7 +499,7 @@ Retraining must preserve the out-of-time discipline: **roll the split year forwa
 
 The pipeline is methodologically sound. Data provenance is verifiable to a SHA-256 digest, leakage controls are structural rather than procedural and are independently tested, the partitioning protocol is appropriate to a drifting population, and the operating point is defensible and documented — including the policy that was rejected and why. The model's limitations are stated plainly and its predictive power is not overstated.
 
-Development is credited for four things a validation function does not usually find already done: quantifying the forgone uplift from the excluded narrative features rather than asserting the exclusion (3.6); diagnosing and fixing its own univariate leakage screen rather than relaxing the threshold (3.7); finding and fixing a non-determinism defect that made every cross-validated score irreproducible, then guarding it with a test (4.6); and reporting both that the advanced model fails to beat the benchmark (4.2) and that the model is uninformative across the mid-size range where most commercial traffic sits (4.4), rather than resting on a headline AUC.
+Development is credited for four things a validation function does not usually find already done: quantifying the forgone uplift from the excluded narrative features rather than asserting the exclusion (3.6); diagnosing and fixing its own univariate leakage screen rather than relaxing the threshold (3.7); finding and fixing a non-determinism defect that made every cross-validated score irreproducible, then guarding it with a test (4.7); and reporting both that the advanced model fails to beat the benchmark (4.2) and that the model is uninformative across the mid-size range where most commercial traffic sits (4.4), rather than resting on a headline AUC.
 
 The reservations that remain are about **what the data can support**, not about how it was handled. L1 (no exposure denominator), L4 (discrimination confined to the size extremes) and L4b (blindness to failure mechanism) are properties of the source register and would not be resolved by a better model.
 
