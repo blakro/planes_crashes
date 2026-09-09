@@ -1,0 +1,12 @@
+{
+  "dataset": "Airplane Crashes and Fatalities Since 1908",
+  "kaggle_slug": "saurograndi/airplane-crashes-since-1908",
+  "kaggle_page": "https://www.kaggle.com/datasets/saurograndi/airplane-crashes-since-1908",
+  "resolved_source": "https://raw.githubusercontent.com/prasertcbs/basic-dataset/master/Airplane_Crashes_and_Fatalities_Since_1908.csv",
+  "downloaded_at_utc": "2026-09-09T12:03:13+00:00",
+  "file": "data/raw/Airplane_Crashes_and_Fatalities_Since_1908.csv",
+  "bytes": 1595468,
+  "sha256": "b796be21a2da99379ffa42abc80f61adcd5646b966083d8cab1a8bb1ac1a4bbf",
+  "data_rows": 5268,
+  "synthetic_data_used": false
+}
