@@ -102,7 +102,7 @@ def parse_hour(value: object) -> float:
             if 0 <= hour <= 23 and 0 <= minute <= 59:
                 return float(hour)
             # "114:20" and friends: the register occasionally doubles a digit.
-            if hour > 23 and 0 <= hour % 24 <= 23 and len(str(hour)) > 2:
+            if hour > 23 and len(str(hour)) > 2:
                 return float(int(str(hour)[-2:]) % 24)
             return np.nan
     return np.nan

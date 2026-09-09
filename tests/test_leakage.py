@@ -12,7 +12,8 @@ import pandas as pd
 import pytest
 from sklearn.metrics import roc_auc_score
 
-from src import config, features as feat, train
+from src import config, train
+from src import features as feat
 
 
 # --------------------------------------------------------------------------- #

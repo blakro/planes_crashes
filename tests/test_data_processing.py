@@ -8,7 +8,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src import config, data_processing as dp
+from src import config
+from src import data_processing as dp
 
 
 # --------------------------------------------------------------------------- #

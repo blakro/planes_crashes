@@ -8,7 +8,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src import config, data_processing as dp, features as feat
+from src import config
+from src import data_processing as dp
+from src import features as feat
 
 
 # --------------------------------------------------------------------------- #
@@ -138,14 +140,14 @@ def test_build_features_produces_the_declared_columns(raw_like_frame):
     assert built["over_water"].isin([0, 1]).all()
 
 
-def test_build_features_is_row_wise(real_features_data):
+def test_build_features_is_row_wise(real_clean_data):
     """Refeaturising any subset must give byte-identical values.
 
     This is the structural guarantee that no feature is computed from a
     statistic over the dataset, which is what would make the train/test split
     leak.
     """
-    df = pd.read_csv(config.CLEAN_CSV)
+    df = real_clean_data
     full = feat.build_features(df)
     subset = feat.build_features(df.iloc[100:200].copy())
     for column in feat.MODEL_FEATURES:

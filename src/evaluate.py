@@ -21,10 +21,11 @@ import json
 import logging
 import sys
 import warnings
-from pathlib import Path
+from itertools import cycle, islice
 
 import joblib
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -32,13 +33,22 @@ import pandas as pd
 from sklearn.base import clone as sk_clone
 from sklearn.calibration import calibration_curve
 from sklearn.metrics import (
-    accuracy_score, average_precision_score, balanced_accuracy_score,
-    brier_score_loss, confusion_matrix, f1_score, precision_recall_curve,
-    precision_score, recall_score, roc_auc_score, roc_curve,
+    accuracy_score,
+    average_precision_score,
+    balanced_accuracy_score,
+    brier_score_loss,
+    confusion_matrix,
+    f1_score,
+    precision_recall_curve,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+    roc_curve,
 )
-from sklearn.model_selection import StratifiedKFold, cross_val_predict
+from sklearn.pipeline import Pipeline
 
-from src import config, features as feat
+from src import config, train
+from src import features as feat
 
 warnings.filterwarnings("ignore", category=FutureWarning)
 logging.basicConfig(
@@ -92,9 +102,10 @@ def classification_report(y_true: np.ndarray, scores: np.ndarray,
 # --------------------------------------------------------------------------- #
 def plot_curves(y_true: np.ndarray, curves: dict[str, np.ndarray]) -> None:
     fig, (ax_roc, ax_pr) = plt.subplots(1, 2, figsize=(13, 5.2))
-    colours = [PALETTE["champion"], PALETTE["benchmark"], PALETTE["accent"]]
+    palette = (PALETTE["champion"], PALETTE["benchmark"], PALETTE["accent"])
+    colours = list(islice(cycle(palette), len(curves)))
 
-    for (name, scores), colour in zip(curves.items(), colours):
+    for (name, scores), colour in zip(curves.items(), colours, strict=True):
         fpr, tpr, _ = roc_curve(y_true, scores)
         ax_roc.plot(fpr, tpr, color=colour, lw=2,
                     label=f"{name} (AUC={roc_auc_score(y_true, scores):.3f})")
@@ -141,8 +152,9 @@ def plot_confusion(y_true: np.ndarray, scores: np.ndarray, threshold: float,
 def plot_calibration(y_true: np.ndarray, curves: dict[str, np.ndarray]) -> None:
     fig, ax = plt.subplots(figsize=(6, 5.2))
     ax.plot([0, 1], [0, 1], "--", color=PALETTE["muted"], lw=1, label="Perfect calibration")
+    palette = (PALETTE["champion"], PALETTE["benchmark"])
     for (name, scores), colour in zip(curves.items(),
-                                      [PALETTE["champion"], PALETTE["benchmark"]]):
+                                      islice(cycle(palette), len(curves)), strict=True):
         observed, predicted = calibration_curve(y_true, scores, n_bins=10, strategy="quantile")
         ax.plot(predicted, observed, "o-", color=colour, lw=2, ms=5, label=name)
     _style(ax, "Calibration — out-of-time test set",
@@ -278,25 +290,17 @@ def leakage_stress_test(pipeline, train_df: pd.DataFrame,
     if not narrative:
         return {"available": False}
 
-    numeric = list(feat.MODEL_NUMERIC_FEATURES) + narrative
-    categorical = list(feat.MODEL_CATEGORICAL_FEATURES)
-    columns = numeric + categorical
+    columns = (list(feat.MODEL_NUMERIC_FEATURES) + narrative
+               + list(feat.MODEL_CATEGORICAL_FEATURES))
 
-    from sklearn.compose import ColumnTransformer
-    from sklearn.impute import SimpleImputer
-    from sklearn.pipeline import Pipeline
-    from sklearn.preprocessing import OneHotEncoder
-
-    preprocessor = ColumnTransformer([
-        ("num", SimpleImputer(strategy="median"), numeric),
-        ("cat", Pipeline([
-            ("impute", SimpleImputer(strategy="constant", fill_value="Unknown")),
-            ("encode", OneHotEncoder(handle_unknown="infrequent_if_exist",
-                                     min_frequency=10, sparse_output=False)),
-        ]), categorical),
+    # Reuse the production preprocessor rather than rebuilding one: the only
+    # difference between the two configurations must be the narrative columns
+    # themselves, or the measured uplift confounds them with a preprocessing
+    # change.
+    leaky = Pipeline([
+        ("prep", train.build_preprocessor(scale_numeric=False, extra_numeric=narrative)),
+        ("model", sk_clone(pipeline.named_steps["model"])),
     ])
-    leaky = Pipeline([("prep", preprocessor),
-                      ("model", sk_clone(pipeline.named_steps["model"]))])
     leaky.fit(train_df[columns], train_df[config.TARGET])
 
     scores = leaky.predict_proba(test_df[columns])[:, 1]
@@ -436,7 +440,8 @@ def descriptive_insights(df: pd.DataFrame) -> dict:
 
     fig, ax = plt.subplots(figsize=(8.5, 5))
     ax.bar(phase.index, phase["fatality_rate"] * 100, color=PALETTE["champion"])
-    for i, (occurrences, rate) in enumerate(zip(phase["occurrences"], phase["fatality_rate"])):
+    for i, (occurrences, rate) in enumerate(
+            zip(phase["occurrences"], phase["fatality_rate"], strict=True)):
         ax.text(i, rate * 100 + 1, f"n={occurrences}", ha="center", fontsize=9)
     _style(ax, "Occupant fatality rate by phase of flight\n"
                "(phase inferred from investigator narrative)",

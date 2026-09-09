@@ -34,7 +34,7 @@
       "oof_youden_j": 0.0,
       "threshold_policy": "youden",
       "decision_threshold": 1.0,
-      "fit_seconds": 3.0
+      "fit_seconds": 4.3
     },
     {
       "name": "Logistic Regression",
@@ -51,7 +51,7 @@
       "oof_youden_j": 0.3237,
       "threshold_policy": "youden",
       "decision_threshold": 0.5152,
-      "fit_seconds": 3.3
+      "fit_seconds": 3.7
     },
     {
       "name": "Decision Tree",
@@ -69,7 +69,7 @@
       "oof_youden_j": 0.2728,
       "threshold_policy": "youden",
       "decision_threshold": 0.4953,
-      "fit_seconds": 3.1
+      "fit_seconds": 2.7
     },
     {
       "name": "Random Forest",
@@ -87,7 +87,7 @@
       "oof_youden_j": 0.3062,
       "threshold_policy": "youden",
       "decision_threshold": 0.5783,
-      "fit_seconds": 37.2
+      "fit_seconds": 40.2
     },
     {
       "name": "XGBoost",
@@ -106,7 +106,7 @@
       "oof_youden_j": 0.309,
       "threshold_policy": "youden",
       "decision_threshold": 0.554,
-      "fit_seconds": 19.8
+      "fit_seconds": 20.8
     },
     {
       "name": "LightGBM",
@@ -124,7 +124,7 @@
       "oof_youden_j": 0.2837,
       "threshold_policy": "youden",
       "decision_threshold": 0.5303,
-      "fit_seconds": 9.2
+      "fit_seconds": 9.9
     }
   ],
   "champion": "XGBoost",

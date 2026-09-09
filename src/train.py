@@ -26,6 +26,7 @@ import logging
 import os
 import sys
 import time
+from collections.abc import Sequence
 from pathlib import Path
 
 import joblib
@@ -38,14 +39,18 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
-    average_precision_score, f1_score, roc_auc_score, roc_curve,
+    average_precision_score,
+    f1_score,
+    roc_auc_score,
+    roc_curve,
 )
 from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_predict
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
-from src import config, features as feat
+from src import config
+from src import features as feat
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s | %(levelname)-7s | %(message)s"
@@ -95,12 +100,19 @@ def assert_temporal_integrity(train: pd.DataFrame, test: pd.DataFrame) -> None:
 # --------------------------------------------------------------------------- #
 # Preprocessing
 # --------------------------------------------------------------------------- #
-def build_preprocessor(scale_numeric: bool) -> ColumnTransformer:
+def build_preprocessor(
+    scale_numeric: bool, extra_numeric: Sequence[str] = ()
+) -> ColumnTransformer:
     """Column transformer fitted *inside* each fold — never on the full data.
 
     ``min_frequency=10`` collapses the long tail of one-off operators and
     countries into an ``infrequent`` bucket, which both controls dimensionality
     and stops the model memorising a single historical carrier.
+
+    ``extra_numeric`` exists solely for the leakage stress test in
+    ``evaluate.py``, which must reproduce this preprocessing exactly and differ
+    only by the columns under test — otherwise the measured uplift would
+    confound the narrative features with a preprocessing difference.
     """
     numeric_steps: list = [("impute", SimpleImputer(strategy="median"))]
     if scale_numeric:
@@ -117,7 +129,8 @@ def build_preprocessor(scale_numeric: bool) -> ColumnTransformer:
 
     return ColumnTransformer(
         [
-            ("num", Pipeline(numeric_steps), list(feat.MODEL_NUMERIC_FEATURES)),
+            ("num", Pipeline(numeric_steps),
+             list(feat.MODEL_NUMERIC_FEATURES) + list(extra_numeric)),
             ("cat", categorical, list(feat.MODEL_CATEGORICAL_FEATURES)),
         ],
         remainder="drop",

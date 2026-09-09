@@ -13,7 +13,7 @@ The register covers **5,244 occurrences**, **144,551 people aboard**, **105,358 
 
 **Aviation accidents have become markedly more survivable.** When an aircraft crashed in the 1930s, roughly **one occupant in five** walked away. By the 1990s that was **one in three** — a **67% improvement in the survival rate** across sixty years, achieved while the average aircraft involved grew from 7 to 33 occupants. That is the clearest single signal in a century of data.
 
-**But the improvement has stalled.** Occupant survival peaked at **34.5% in the 1990s** and slipped to **31.0%** in the 2000s. The share of crashes killing everyone aboard has sat in a narrow **64–69%** band since the 1940s and has not improved at all. Whatever drove the mid-century gains — crashworthiness, evacuation standards, fire suppression — is no longer producing them.
+**But the improvement has stalled.** Occupant survival peaked at **34.5% in the 1990s** and slipped to **31.0%** in the 2000s. The share of crashes killing everyone aboard has sat in a narrow **63.9–69.1%** band since the 1940s and has not improved at all. Whatever drove the mid-century gains — crashworthiness, evacuation standards, fire suppression — is no longer producing them.
 
 **Survivability is dominated by aircraft size, not by manufacturer.** Occurrences involving 1–2 people aboard kill everyone **90.2%** of the time; occurrences involving 200 or more do so **37.7%** of the time. This single factor overwhelms every other pattern in the data and, as Section 5 explains, it is the reason most manufacturer league tables built from this register are misleading.
 
@@ -81,7 +81,7 @@ Two patterns matter to the committee.
 
 **The 1970s–80s step change was real.** Survival moved from 21% to 32% in twenty years. This coincides with the industry-wide introduction of fire-blocking cabin materials, floor-path lighting, evacuation-time certification and improved seat-restraint standards. The data cannot prove causation, but the timing is consistent and the magnitude is large.
 
-**The no-survivor share never moved.** Across seventy years it stays between 64% and 69%, with no trend. Survivability improvements have made *survivable* accidents more survivable; they have not converted non-survivable accidents into survivable ones. Those are different engineering problems, and only the first has been solved.
+**The no-survivor share never moved.** Across seventy years it stays between 63.9% and 69.1%, with no trend. Survivability improvements have made *survivable* accidents more survivable; they have not converted non-survivable accidents into survivable ones. Those are different engineering problems, and only the first has been solved.
 
 ---
 
