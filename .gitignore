@@ -8,7 +8,7 @@ venv/
 .DS_Store
 
 # Fitted model binaries: regenerated deterministically by `make train`
-# (bit-for-bit reproducible — see MODEL_VALIDATION_DOSSIER.md §4.6).
+# (bit-for-bit reproducible — see MODEL_VALIDATION_DOSSIER.md §4.7).
 # The metrics JSON and figures in reports/ are the committed evidence base.
 reports/models/
 *.log

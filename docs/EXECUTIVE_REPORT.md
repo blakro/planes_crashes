@@ -38,7 +38,7 @@ Cruise accidents are rare and catastrophic when they happen; landing accidents a
 Two further caveats:
 
 - **Coverage is uneven.** Early-century and military records are sparse and skewed toward severe events. Minor general-aviation accidents are under-recorded throughout, which inflates apparent severity in the small-aircraft segment.
-- **The record ends in June 2009.** Nothing here reflects the last fifteen years of aviation safety.
+- **The record ends in June 2009.** Nothing here reflects what has changed in aviation safety since.
 
 ---
 
@@ -57,7 +57,7 @@ Two further caveats:
 | Distinct operators | 2,474 |
 | Distinct aircraft types | 2,437 |
 
-> **Note on ground fatalities.** The 2000s figure (6,040) is dominated by 11 September 2001. The register attributes the full 2,750-death World Trade Center ground toll to *each* of the two aircraft, so the century total of 8,361 overstates actual ground deaths by roughly 2,750. This is a defect in the source register, documented rather than silently corrected.
+> **Note on ground fatalities.** The 2000s figure (6,040) is dominated by 11 September 2001. The register attributes the full 2,750-death World Trade Center ground toll to *each* of the two aircraft, so roughly 2,750 of the century total of 8,361 — one third — are counted twice. This is a defect in the source register, documented rather than silently corrected.
 
 ---
 
@@ -174,8 +174,8 @@ Scheduled commercial operations are the most survivable segment and military the
 
 Two further contextual findings:
 
-- **Over-water losses are less survivable**: 90.8% fatality rate against 83.3% on land, and a 82.2% no-survivor rate against 66.5%. Water impact, delayed rescue and cold exposure compound.
-- **Regional differences are modest** once size is accounted for. Fatality rates run from 63.2% (North America) to 86.8% (Oceania), tracking fleet composition — regions with more small-aircraft operations show higher rates.
+- **Over-water losses are less survivable**: 79.8% fatality rate against 72.7% on land, and an 82.2% no-survivor rate against 66.5%. Water impact, delayed rescue and cold exposure compound.
+- **Regional gaps shrink once each accident counts the same.** Deaths over people aboard run from 63.2% (North America) to 86.8% (Oceania), but that ratio is driven by a few large aircraft. Averaged accident by accident, every named region sits between 80% and 87%.
 
 ---
 
@@ -194,7 +194,7 @@ Two further contextual findings:
 | 1979-05-25 | American Airlines | McDonnell Douglas DC-10 | Chicago O'Hare, Illinois | 271 | 271 |
 | 1983-09-01 | Korean Air Lines | Boeing 747-230B | Sakhalin Island | 269 | 269 |
 
-Nine of the ten killed everyone aboard. The exception is Tenerife, where 61 of 644 survived — and it remains the deadliest occurrence in the register. Of the ten, **three were ground collisions or mid-airs, two were shoot-downs, and two were maintenance-induced structural failures.** Only one (Riyadh) was a cabin fire. The largest-loss events are overwhelmingly *system* failures — of air traffic separation, of maintenance oversight, of airspace deconfliction — rather than airframe failures.
+Eight of the ten killed everyone aboard. The exceptions are Tenerife, where 61 of 644 survived — and it remains the deadliest occurrence in the register — and Japan Air Lines 123, where 4 of 524 did. Of the ten, **two were collisions between aircraft (one on the ground, one in the air), two were shoot-downs, and two were maintenance-induced structural failures.** The others are a cargo door that opened in flight (Turkish Airlines), a bomb (Air India), an impact with a mountain (Iran, 2003) and a fire on board (Riyadh). The largest-loss events are overwhelmingly *system* failures — of air traffic separation, of maintenance oversight, of airspace deconfliction — rather than airframe failures.
 
 ---
 
@@ -218,7 +218,7 @@ At 0.713 ROC-AUC it ranks occurrences by expected severity usefully but cannot s
 Approved uses: retrospective portfolio analysis, reserve estimation, case prioritisation, research. Prohibited uses: underwriting a single risk, operator certification, any customer-facing determination, and any inference about the *probability* of an accident. *Owner: Model Risk. Evidence: `MODEL_VALIDATION_DOSSIER.md`, Sections 4, 6 and 8.*
 
 **R6 — Correct the ground-fatality double-count before any external publication.**
-The register attributes the full World Trade Center ground toll to both aircraft, overstating century-total ground deaths by roughly 2,750 (33%). Any externally published figure must be corrected or footnoted. *Owner: Data Governance. Evidence: Section 3.*
+The register attributes the full World Trade Center ground toll to both aircraft, so one third of the century total of ground deaths (2,750 of 8,361) is counted twice. Any externally published figure must be corrected or footnoted. *Owner: Data Governance. Evidence: Section 3.*
 
 ---
 
@@ -227,7 +227,7 @@ The register attributes the full World Trade Center ground toll to both aircraft
 | Gap | Consequence | Remedy |
 |---|---|---|
 | No exposure denominator | Cannot compute risk, only severity | ICAO/IATA departures and flight-hour statistics |
-| Record ends June 2009 | 15 years of modern safety data missing | Refresh from the Aviation Safety Network or NTSB feed |
+| Record ends June 2009 | Everything since then is missing | Refresh from the Aviation Safety Network or NTSB feed |
 | Cause is narrative-derived | Regex cues, not investigator findings | Join to NTSB/ICAO coded probable-cause fields |
 | No fleet-age or maintenance data | Cannot separate airframe from operator effects | Registry join on tail number |
 | 47% of times of day missing pre-1997 | Time-of-day analysis is unreliable historically | Accept; treat as a known coverage limitation |
