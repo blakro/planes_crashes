@@ -278,6 +278,11 @@ def time_of_day(hour: object) -> str:
     return "night"
 
 
+ABOARD_BANDS: tuple[str, ...] = (
+    "1-2", "3-9", "10-19", "20-49", "50-99", "100-199", "200+",
+)
+
+
 def aboard_band(aboard: float) -> str:
     if aboard <= 2:
         return "1-2"
@@ -327,7 +332,7 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     out["year"] = date.dt.year
     out["decade"] = (out["year"] // 10) * 10
     out["month"] = date.dt.month
-    out["day_of_week"] = date.dt.dayofweek
+    out["day_of_week"] = date.dt.day_of_week
     out["hour_missing"] = out["hour"].isna().astype(int)
     out["time_of_day"] = out["hour"].map(time_of_day)
 
