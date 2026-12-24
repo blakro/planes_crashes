@@ -267,9 +267,39 @@ def shap_analysis(pipeline, X_test: pd.DataFrame, test_df: pd.DataFrame,
     return {
         "available": True,
         "base_value": round(float(base_value), 4),
+        "total_mean_abs_shap": round(float(importance.sum()), 5),
         "global_top20": [{"feature": f, "mean_abs_shap": round(float(v), 5)}
                          for f, v in importance.head(20).items()],
         "local_cases": local,
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Error analysis
+# --------------------------------------------------------------------------- #
+def error_analysis(test_df: pd.DataFrame, scores: np.ndarray,
+                   threshold: float) -> dict:
+    """Where the champion fails: by aircraft size, and its worst misses."""
+    frame = test_df.assign(score=np.asarray(scores, dtype=float),
+                           predicted=(scores >= threshold).astype(int))
+    frame["correct"] = frame["predicted"] == frame[config.TARGET]
+
+    by_size = (
+        frame.groupby("aboard_band")
+        .agg(n=("correct", "size"), actual_rate=(config.TARGET, "mean"),
+             predicted_rate=("predicted", "mean"), accuracy=("correct", "mean"))
+        .reindex(feat.ABOARD_BANDS).dropna()
+    )
+    by_size["n"] = by_size["n"].astype(int)
+    misses = frame[(frame[config.TARGET] == 1) & (frame["predicted"] == 0)]
+
+    return {
+        "by_aircraft_size": by_size.round(4).reset_index().to_dict(orient="records"),
+        "most_confident_misses": (
+            misses.nsmallest(5, "score")[
+                ["date", "operator", "aircraft_type", "aboard", "fatalities", "score"]
+            ].round({"score": 4}).to_dict(orient="records")
+        ),
     }
 
 
@@ -455,26 +485,31 @@ def descriptive_insights(df: pd.DataFrame) -> dict:
             "share_of_documented_occurrences": round(
                 float(df.loc[df[f"{prefix}has_summary"] == 1, name].mean()), 4),
             "no_survivor_rate": round(float(df.loc[df[name] == 1, config.TARGET].mean()), 4),
+            "fatality_rate": round(
+                float(df.loc[df[name] == 1, "fatalities"].sum()
+                      / df.loc[df[name] == 1, "aboard"].sum()), 4),
             "occurrences": int(df[name].sum()),
         }
         for name in df.columns if name.startswith(f"{prefix}cause_")
     }
 
-    operator = (
-        df.groupby("operator_category")
-        .agg(occurrences=("aboard", "size"), fatalities=("fatalities", "sum"),
-             aboard=("aboard", "sum"), no_survivor_rate=(config.TARGET, "mean"))
-    )
-    operator["fatality_rate"] = operator["fatalities"] / operator["aboard"]
+    def severity_by(column: str) -> pd.DataFrame:
+        """Deaths over people aboard: the one definition used in every table."""
+        table = df.groupby(column).agg(
+            occurrences=("aboard", "size"), fatalities=("fatalities", "sum"),
+            aboard=("aboard", "sum"), no_survivor_rate=(config.TARGET, "mean"))
+        table["fatality_rate"] = table["fatalities"] / table["aboard"]
+        return table
 
+    operator = severity_by("operator_category")
+    region = severity_by("region")
+    over_water = severity_by("over_water")
+    size = severity_by("aboard_band").reindex(feat.ABOARD_BANDS)
     manufacturers = (
-        df.groupby("manufacturer")
-        .agg(occurrences=("aboard", "size"), fatalities=("fatalities", "sum"),
-             aboard=("aboard", "sum"), no_survivor_rate=(config.TARGET, "mean"))
+        severity_by("manufacturer")
         .query("occurrences >= 40")
         .sort_values("occurrences", ascending=False)
     )
-    manufacturers["fatality_rate"] = manufacturers["fatalities"] / manufacturers["aboard"]
 
     worst = (
         df.nlargest(10, "fatalities")[
@@ -496,8 +531,11 @@ def descriptive_insights(df: pd.DataFrame) -> dict:
         },
         "by_decade": by_decade.round(4).reset_index().to_dict(orient="records"),
         "by_phase_of_flight": phase.round(4).reset_index().to_dict(orient="records"),
+        "by_aircraft_size": size.round(4).reset_index().to_dict(orient="records"),
         "by_cause": causes,
         "by_operator_category": operator.round(4).reset_index().to_dict(orient="records"),
+        "by_region": region.round(4).reset_index().to_dict(orient="records"),
+        "over_water": over_water.round(4).reset_index().to_dict(orient="records"),
         "by_manufacturer": manufacturers.round(4).reset_index().to_dict(orient="records"),
         "deadliest_occurrences": worst.to_dict(orient="records"),
     }
@@ -562,6 +600,8 @@ def run() -> dict:
     LOGGER.info("Computing SHAP attributions")
     explainability = shap_analysis(champion, X_test, test_df, champion_name)
 
+    errors = error_analysis(test_df, scores[champion_name], thresholds[champion_name])
+
     LOGGER.info("Running leakage stress test")
     leakage = leakage_stress_test(champion, train_df, test_df)
     if leakage.get("available"):
@@ -582,6 +622,7 @@ def run() -> dict:
         "threshold_policy": training.get("threshold_policy"),
         "test_metrics": test_metrics,
         "test_metrics_at_f1_max_threshold": alternative_metrics,
+        "error_analysis": errors,
         "explainability": explainability,
         "leakage_stress_test": leakage,
         "drift_baseline": drift,
