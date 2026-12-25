@@ -336,13 +336,13 @@ Section 8).
 
 ### 4.7 Reproducibility
 
-The pipeline is bit-for-bit reproducible: two consecutive `python -m src.train` runs produce identical CV scores to 8 decimal places and identical thresholds for all six models.
+On a given machine, the pipeline is bit-for-bit reproducible: two consecutive `python -m src.train` runs produce identical CV scores to 8 decimal places and identical thresholds for all six models.
 
 This required a fix found during validation. `data_processing` sorted by date using pandas' default quicksort, which is **not stable**, so the 984 records that share their date with another came out in a different order on each run. The data was identical; the row order was not, which shifted the stratified fold assignment and moved every cross-validated score in the third decimal — enough, as Section 4.1 notes, to flip the champion designation. The sort is now `kind="mergesort"`, ties keep their source-file order, and `test_clean_is_byte_reproducible` guards it.
 
 **Library versions are part of the result.** They were not pinned at first, and one of them matters. With XGBoost 3.4.1 and 3.5.0 the cross-validated ROC-AUC of XGBoost drops from 0.7091 to 0.7076 and 0.7073. That is below Random Forest (0.7087), which then becomes the designated champion. The other five models do not move by a single digit. `requirements.txt` now pins exact versions, and the Section 8 recommendation does not depend on which ensemble is named champion.
 
-**An auditor can therefore reconcile the numbers in this dossier** by installing `requirements.txt`, running `make all` on the file whose SHA-256 is in the manifest, then `python -m src.check_reproducibility`, which compares the new metrics with the published ones. GitHub Actions does the same on every change, and `tests/test_documents.py` compares the tables of both reports with the metrics files.
+**An auditor can therefore reconcile the numbers in this dossier** by installing `requirements.txt`, running `make all` on the file whose SHA-256 is in the manifest, then `python -m src.check_reproducibility`, which compares the new data and metrics with the published ones. Between two machines, the sixteenth digit of `log_aboard` can differ, because NumPy picks its logarithm routine according to the processor. The check accepts a difference of that size and nothing larger. GitHub Actions does the same on every change, and `tests/test_documents.py` compares the tables of both reports with the metrics files.
 
 ---
 

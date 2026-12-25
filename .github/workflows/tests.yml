@@ -32,7 +32,5 @@ jobs:
       # From the raw file in the repository: a mirror being down must not fail the build.
       - run: python -m src.data_processing
       - run: make features train evaluate
-      - name: Data files are identical, byte for byte
-        run: git diff --exit-code --stat -- data
-      - name: Metrics match
+      - name: Data and metrics match the published ones
         run: python -m src.check_reproducibility

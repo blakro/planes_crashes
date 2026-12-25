@@ -193,8 +193,8 @@ un tri **non stable** : les accidents partageant la même date sortaient dans un
 ordre différent à chaque exécution. Les données étaient identiques, l'ordre non —
 ce qui décalait la découpe en blocs de validation croisée et faisait bouger tous
 les scores à la troisième décimale, assez pour changer le modèle désigné
-« champion ». Corrigé par un tri stable, protégé par un test. L'entraînement est
-maintenant reproductible au bit près.
+« champion ». Corrigé par un tri stable, protégé par un test. L'entraînement
+redonne maintenant les mêmes scores à chaque fois.
 
 **Un test de fuite qui se trompait de cible.** La variable `operator`
 (compagnie) affichait 0,906 de ROC-AUC en solo — un niveau qui signale
@@ -228,14 +228,14 @@ src/
   features.py          construction des variables + garde-fous anti-fuite
   train.py             découpe, validation croisée, simple vs avancé
   evaluate.py          performances, erreurs, SHAP, test de fuite, dérive
-  check_reproducibility.py  compare un nouveau calcul aux résultats publiés
+  check_reproducibility.py  compare un nouveau calcul aux données et résultats publiés
 docs/
   EXECUTIVE_REPORT.md          pour un comité de direction
   MODEL_VALIDATION_DOSSIER.md  pour une équipe d'audit / validation
 reports/
   figures/      courbes ROC/PR, calibration, matrices de confusion, SHAP
   metrics/      tous les résultats en JSON — la source des tableaux des documents
-tests/          156 tests automatiques, dont une série dédiée aux fuites et une
+tests/          157 tests automatiques, dont une série dédiée aux fuites et une
                 qui compare les tableaux des documents aux résultats
 ```
 
@@ -314,7 +314,9 @@ Quelques enseignements du rapport exécutif, tirés des données réelles :
 ## Reproductibilité
 
 Avec les versions de `requirements.txt`, tout refaire depuis le fichier brut
-redonne les mêmes données, au bit près, et les mêmes résultats. Pour le vérifier :
+redonne les mêmes données et les mêmes résultats. Seule la seizième décimale de
+certains logarithmes change d'un processeur à l'autre, sans effet sur les
+résultats. Pour le vérifier :
 
 ```bash
 make all

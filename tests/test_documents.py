@@ -11,10 +11,11 @@ import json
 import re
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from src import config
-from src.check_reproducibility import differences
+from src.check_reproducibility import data_differences, differences
 
 README = config.PROJECT_ROOT / "README.md"
 REPORT = config.PROJECT_ROOT / "docs" / "EXECUTIVE_REPORT.md"
@@ -339,3 +340,16 @@ def test_differences_ignores_fit_times_and_float_noise():
     assert differences(before, {"auc": 0.7091 + 1e-9, "fit_seconds": 9.9, "rows": [1, 2]}) == []
     changed = differences(before, {"auc": 0.7076, "rows": [1], "extra": 0})
     assert [line.split(":")[0] for line in changed] == ["/auc", "/extra", "/rows"]
+
+
+def test_data_differences_accepts_processor_noise_and_nothing_larger():
+    before = pd.DataFrame({
+        "aboard": [3, 9], "log_aboard": [1.3862943611198906, float("nan")], "phase": ["TO", None]})
+    noise = before.assign(log_aboard=[1.3862943611198908, float("nan")])
+    assert data_differences(before, noise, "f") == []
+    changed = before.assign(aboard=[3, 8], log_aboard=[1.38629437, 0.0], phase=["TO", "LD"])
+    assert data_differences(before, changed, "f") == [
+        "f/aboard: 1 row(s) differ", "f/log_aboard: 2 row(s) differ", "f/phase: 1 row(s) differ"]
+    assert data_differences(before, before.iloc[:1], "f") == ["f: 2 rows published, 1 now"]
+    assert data_differences(before, before[["phase", "aboard", "log_aboard"]], "f") == [
+        "f: the columns are not the same"]
