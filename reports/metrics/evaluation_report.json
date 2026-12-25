@@ -239,9 +239,105 @@
       }
     }
   },
+  "error_analysis": {
+    "by_aircraft_size": [
+      {
+        "aboard_band": "1-2",
+        "n": 107,
+        "actual_rate": 0.8785,
+        "predicted_rate": 1.0,
+        "accuracy": 0.8785
+      },
+      {
+        "aboard_band": "3-9",
+        "n": 286,
+        "actual_rate": 0.7378,
+        "predicted_rate": 0.7413,
+        "accuracy": 0.6958
+      },
+      {
+        "aboard_band": "10-19",
+        "n": 175,
+        "actual_rate": 0.6057,
+        "predicted_rate": 0.2971,
+        "accuracy": 0.5543
+      },
+      {
+        "aboard_band": "20-49",
+        "n": 103,
+        "actual_rate": 0.5631,
+        "predicted_rate": 0.2524,
+        "accuracy": 0.4757
+      },
+      {
+        "aboard_band": "50-99",
+        "n": 56,
+        "actual_rate": 0.4464,
+        "predicted_rate": 0.0714,
+        "accuracy": 0.5893
+      },
+      {
+        "aboard_band": "100-199",
+        "n": 52,
+        "actual_rate": 0.3846,
+        "predicted_rate": 0.0,
+        "accuracy": 0.6154
+      },
+      {
+        "aboard_band": "200+",
+        "n": 18,
+        "actual_rate": 0.3889,
+        "predicted_rate": 0.0,
+        "accuracy": 0.6111
+      }
+    ],
+    "most_confident_misses": [
+      {
+        "date": "2000-01-31",
+        "operator": "Alaska Airlines",
+        "aircraft_type": "McDonnell Douglas MD-83",
+        "aboard": 88.0,
+        "fatalities": 88.0,
+        "score": 0.1588
+      },
+      {
+        "date": "1998-09-02",
+        "operator": "Swissair",
+        "aircraft_type": "McDonnell Douglas MD-11",
+        "aboard": 229.0,
+        "fatalities": 229.0,
+        "score": 0.1751
+      },
+      {
+        "date": "2009-02-12",
+        "operator": "Continental Connection/Colgan Air",
+        "aircraft_type": "Bombardier DHC-8-402 Q400",
+        "aboard": 49.0,
+        "fatalities": 49.0,
+        "score": 0.1997
+      },
+      {
+        "date": "1997-01-09",
+        "operator": "Comair",
+        "aircraft_type": "Embraer 120RT Brasilia",
+        "aboard": 29.0,
+        "fatalities": 29.0,
+        "score": 0.2041
+      },
+      {
+        "date": "1997-09-26",
+        "operator": "Garuda Indonesia Airlines",
+        "aircraft_type": "Airbus A300-B4-200",
+        "aboard": 234.0,
+        "fatalities": 234.0,
+        "score": 0.2215
+      }
+    ]
+  },
   "explainability": {
     "available": true,
     "base_value": -0.0242,
+    "total_mean_abs_shap": 2.17525,
     "global_top20": [
       {
         "feature": "aboard",
@@ -745,45 +841,111 @@
         "fatality_rate": 0.3006
       }
     ],
+    "by_aircraft_size": [
+      {
+        "aboard_band": "1-2",
+        "occurrences": 541,
+        "fatalities": 862.0,
+        "aboard": 918.0,
+        "no_survivor_rate": 0.902,
+        "fatality_rate": 0.939
+      },
+      {
+        "aboard_band": "3-9",
+        "occurrences": 1570,
+        "fatalities": 7307.0,
+        "aboard": 8358.0,
+        "no_survivor_rate": 0.7573,
+        "fatality_rate": 0.8743
+      },
+      {
+        "aboard_band": "10-19",
+        "occurrences": 1140,
+        "fatalities": 13076.0,
+        "aboard": 15810.0,
+        "no_survivor_rate": 0.6579,
+        "fatality_rate": 0.8271
+      },
+      {
+        "aboard_band": "20-49",
+        "occurrences": 1228,
+        "fatalities": 30360.0,
+        "aboard": 37525.0,
+        "no_survivor_rate": 0.5928,
+        "fatality_rate": 0.8091
+      },
+      {
+        "aboard_band": "50-99",
+        "occurrences": 458,
+        "fatalities": 23261.0,
+        "aboard": 31521.0,
+        "no_survivor_rate": 0.4978,
+        "fatality_rate": 0.738
+      },
+      {
+        "aboard_band": "100-199",
+        "occurrences": 246,
+        "fatalities": 21653.0,
+        "aboard": 33079.0,
+        "no_survivor_rate": 0.4309,
+        "fatality_rate": 0.6546
+      },
+      {
+        "aboard_band": "200+",
+        "occurrences": 61,
+        "fatalities": 8839.0,
+        "aboard": 17340.0,
+        "no_survivor_rate": 0.377,
+        "fatality_rate": 0.5097
+      }
+    ],
     "by_cause": {
       "weather": {
         "share_of_documented_occurrences": 0.2553,
         "no_survivor_rate": 0.6567,
+        "fatality_rate": 0.7542,
         "occurrences": 1241
       },
       "mechanical": {
         "share_of_documented_occurrences": 0.1181,
         "no_survivor_rate": 0.5854,
+        "fatality_rate": 0.7163,
         "occurrences": 574
       },
       "human_error": {
         "share_of_documented_occurrences": 0.1029,
         "no_survivor_rate": 0.604,
+        "fatality_rate": 0.7371,
         "occurrences": 500
       },
       "fire": {
         "share_of_documented_occurrences": 0.1181,
         "no_survivor_rate": 0.5801,
+        "fatality_rate": 0.6875,
         "occurrences": 574
       },
       "fuel": {
         "share_of_documented_occurrences": 0.0214,
         "no_survivor_rate": 0.4423,
+        "fatality_rate": 0.5654,
         "occurrences": 104
       },
       "hostile_action": {
         "share_of_documented_occurrences": 0.0381,
         "no_survivor_rate": 0.8,
+        "fatality_rate": 0.8898,
         "occurrences": 185
       },
       "midair": {
         "share_of_documented_occurrences": 0.0218,
         "no_survivor_rate": 0.7642,
+        "fatality_rate": 0.8817,
         "occurrences": 106
       },
       "terrain": {
         "share_of_documented_occurrences": 0.0605,
         "no_survivor_rate": 0.8435,
+        "fatality_rate": 0.957,
         "occurrences": 294
       }
     },
@@ -843,6 +1005,106 @@
         "aboard": 169.0,
         "no_survivor_rate": 0.6667,
         "fatality_rate": 0.9231
+      }
+    ],
+    "by_region": [
+      {
+        "region": "Africa",
+        "occurrences": 465,
+        "fatalities": 10610.0,
+        "aboard": 14399.0,
+        "no_survivor_rate": 0.5978,
+        "fatality_rate": 0.7369
+      },
+      {
+        "region": "Asia",
+        "occurrences": 878,
+        "fatalities": 25416.0,
+        "aboard": 35645.0,
+        "no_survivor_rate": 0.6446,
+        "fatality_rate": 0.713
+      },
+      {
+        "region": "Caribbean/Central America",
+        "occurrences": 144,
+        "fatalities": 2857.0,
+        "aboard": 3920.0,
+        "no_survivor_rate": 0.6389,
+        "fatality_rate": 0.7288
+      },
+      {
+        "region": "Europe",
+        "occurrences": 812,
+        "fatalities": 17798.0,
+        "aboard": 23908.0,
+        "no_survivor_rate": 0.6576,
+        "fatality_rate": 0.7444
+      },
+      {
+        "region": "Europe/CIS",
+        "occurrences": 273,
+        "fatalities": 10480.0,
+        "aboard": 12595.0,
+        "no_survivor_rate": 0.7143,
+        "fatality_rate": 0.8321
+      },
+      {
+        "region": "North America",
+        "occurrences": 1711,
+        "fatalities": 20273.0,
+        "aboard": 32060.0,
+        "no_survivor_rate": 0.6826,
+        "fatality_rate": 0.6323
+      },
+      {
+        "region": "Oceania",
+        "occurrences": 166,
+        "fatalities": 1918.0,
+        "aboard": 2210.0,
+        "no_survivor_rate": 0.6988,
+        "fatality_rate": 0.8679
+      },
+      {
+        "region": "Other/Unknown",
+        "occurrences": 23,
+        "fatalities": 302.0,
+        "aboard": 358.0,
+        "no_survivor_rate": 0.6957,
+        "fatality_rate": 0.8436
+      },
+      {
+        "region": "Over water",
+        "occurrences": 146,
+        "fatalities": 3717.0,
+        "aboard": 4656.0,
+        "no_survivor_rate": 0.8219,
+        "fatality_rate": 0.7983
+      },
+      {
+        "region": "South America",
+        "occurrences": 626,
+        "fatalities": 11987.0,
+        "aboard": 14800.0,
+        "no_survivor_rate": 0.6821,
+        "fatality_rate": 0.8099
+      }
+    ],
+    "over_water": [
+      {
+        "over_water": 0,
+        "occurrences": 5098,
+        "fatalities": 101641.0,
+        "aboard": 139895.0,
+        "no_survivor_rate": 0.6654,
+        "fatality_rate": 0.7266
+      },
+      {
+        "over_water": 1,
+        "occurrences": 146,
+        "fatalities": 3717.0,
+        "aboard": 4656.0,
+        "no_survivor_rate": 0.8219,
+        "fatality_rate": 0.7983
       }
     ],
     "by_manufacturer": [

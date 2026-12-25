@@ -116,7 +116,7 @@ Completeness measured on the raw file; the derived column is what the pipeline p
 
 **Missing-value strategy.** Numeric features: median imputation *fitted inside each CV fold*, paired with an explicit missingness flag. Categorical features: constant `"Unknown"`, which is a legitimate category here rather than a placeholder — a missing registration genuinely distinguishes informally operated aircraft.
 
-**High-cardinality encoding.** `operator` has 2,474 levels and `country` 189. One-hot encoding with `min_frequency=10` retains the 72 operators that recur and collapses the rest into an `infrequent` bucket. Section 3.6 shows why this control is load-bearing.
+**High-cardinality encoding.** `operator` has 2,474 levels and `country` 189. One-hot encoding with `min_frequency=10` retains the 69 operators that appear at least ten times in the training data and collapses the rest into an `infrequent` bucket. Section 3.6 shows why this control is load-bearing.
 
 ### 3.3 Feature engineering discipline
 
@@ -230,7 +230,7 @@ Youden's J (sensitivity + specificity − 1) scores both classes symmetrically a
 
 XGBoost is designated champion as the best *advanced* model on CV ROC-AUC; Logistic Regression is the benchmark. Both are carried to test.
 
-**Champion selection is not robust, and validation flags it.** XGBoost leads Random Forest by **0.0004** CV ROC-AUC — roughly a thousandth of the metric's own sampling error at n=4,447. During development, a change to a tie-breaking sort order (Section 4.7) was enough to flip the designation between the two. Nothing of substance distinguishes them. The selection rule is documented and applied consistently, but **no weight should be placed on which advanced model "won"**, and the Section 8 recommendation deliberately does not depend on it.
+**Champion selection is not robust, and validation flags it.** XGBoost leads Random Forest by **0.0004** CV ROC-AUC — about a twentieth of the metric's own sampling error (≈ 0.008 at n=4,447). During development, a change to a tie-breaking sort order (Section 4.7) was enough to flip the designation between the two; so is a different version of XGBoost. Nothing of substance distinguishes them. The selection rule is documented and applied consistently, but **no weight should be placed on which advanced model "won"**, and the Section 8 recommendation deliberately does not depend on it.
 
 Note also that the **benchmark posts the highest cross-validated ROC-AUC of any model in the table** (0.7119). Only on PR-AUC do the ensembles lead.
 
@@ -338,9 +338,11 @@ Section 8).
 
 The pipeline is bit-for-bit reproducible: two consecutive `python -m src.train` runs produce identical CV scores to 8 decimal places and identical thresholds for all six models.
 
-This required a fix found during validation. `data_processing` sorted by date using pandas' default quicksort, which is **not stable**, so the ~1,400 records sharing a date came out in a different order on each run. The data was identical; the row order was not, which shifted the stratified fold assignment and moved every cross-validated score in the third decimal — enough, as Section 4.1 notes, to flip the champion designation. The sort is now `kind="mergesort"`, ties keep their source-file order, and `test_clean_is_byte_reproducible` guards it.
+This required a fix found during validation. `data_processing` sorted by date using pandas' default quicksort, which is **not stable**, so the 984 records that share their date with another came out in a different order on each run. The data was identical; the row order was not, which shifted the stratified fold assignment and moved every cross-validated score in the third decimal — enough, as Section 4.1 notes, to flip the champion designation. The sort is now `kind="mergesort"`, ties keep their source-file order, and `test_clean_is_byte_reproducible` guards it.
 
-**An auditor can therefore reconcile every number in this dossier by running `make all` against the manifest's SHA-256.**
+**Library versions are part of the result.** They were not pinned at first, and one of them matters. With XGBoost 3.4.1 and 3.5.0 the cross-validated ROC-AUC of XGBoost drops from 0.7091 to 0.7076 and 0.7073. That is below Random Forest (0.7087), which then becomes the designated champion. The other five models do not move by a single digit. `requirements.txt` now pins exact versions, and the Section 8 recommendation does not depend on which ensemble is named champion.
+
+**An auditor can therefore reconcile the numbers in this dossier** by installing `requirements.txt`, running `make all` on the file whose SHA-256 is in the manifest, then `python -m src.check_reproducibility`, which compares the new metrics with the published ones. GitHub Actions does the same on every change, and `tests/test_documents.py` compares the tables of both reports with the metrics files.
 
 ---
 
@@ -371,7 +373,7 @@ Mean |SHAP| on the test set:
 | 12 | `has_registration` | 0.035 | Registered → lower risk |
 | 13 | `time_of_day_afternoon` | 0.033 | Weak |
 
-**Occupant count alone accounts for roughly half of total attribution**, and with `log_aboard` the size family dominates everything else combined. The model is, to a first approximation, a size model with operational-context corrections — which is exactly what Section 4.4 shows empirically.
+**Occupant count is by far the largest driver**: `aboard` alone accounts for a quarter of total attribution, three times the next unrelated feature, and the whole size family (`aboard`, `log_aboard`, `aboard_band`) for 36%. The rest is spread over more than two hundred columns, none above 8%. The model is, to a first approximation, a size model with operational-context corrections — which is what Section 4.4 shows empirically.
 
 **Conceptual soundness.** Every top driver has an aviation-safety rationale specified *before* the model was fitted:
 
@@ -410,7 +412,7 @@ The three cases and the failure analysis in 4.4 tell one consistent story: **the
 | L1 | **No exposure denominator.** Occurrences only; no departures or flight hours. | **High** | Structural. The model estimates severity, never risk. Any risk reading is a misuse. |
 | L2 | **Modest discrimination.** ROC-AUC 0.713. | **High** | Real but weak. Adequate for ranking, not for individual determinations. |
 | L3 | **Advanced model barely beats the benchmark.** +0.0049 test ROC-AUC, −0.0028 in CV. | Medium | Evidence the signal is largely additive. Drives the Section 8 recommendation. |
-| L4 | **Size dominance.** ~50% of attribution from occupant count. | **High** | Discrimination is concentrated at the size extremes. In the 20–49 occupant band test accuracy is 0.476 — worse than chance (4.4). |
+| L4 | **Size dominance.** 36% of attribution from occupant count, in its three forms. | **High** | Discrimination is concentrated at the size extremes. In the 20–49 occupant band test accuracy is 0.476 — worse than chance (4.4). |
 | L4b | **Blind to failure mechanism.** | **High** | The most confident misses are Alaska 261, Swissair 111, Colgan 3407 — non-survivable events the feature set cannot see (4.4). Structural, not fixable by tuning. |
 | L4c | **No rotorcraft concept.** | Low | Helicopters are scored with a taxonomy built for fixed-wing airframes (5.2). |
 | L5 | **Completeness flags may encode era, not formality.** | Medium | `route_legs_missing` and `has_registration` correlate with record-keeping quality, which improved over time. Partly a proxy for `year`. Monitor; do not interpret causally. |
@@ -518,7 +520,7 @@ The reservations that remain are about **what the data can support**, not about 
 
 | Role | Status |
 |---|---|
-| Model development | Complete — 132 automated tests passing |
+| Model development | Complete — automated tests and full rebuild run on every change |
 | Independent validation | This dossier |
 | Next scheduled review | On the earlier of: 12 months, any red monitor, or a register refresh |
 

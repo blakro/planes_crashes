@@ -1,22 +1,29 @@
+# Exact versions: they are part of the published results. Rebuilding with them
+# gives back every file of data/processed and every metric of reports/metrics.
+# Two libraries change the output on their own, so upgrade them deliberately:
+#   xgboost 3.3 and later move the cross-validated scores in the third decimal,
+#   enough to make Random Forest the "champion" (seen with 3.4.1 and 3.5.0);
+#   pandas 3.1 writes some ratios with a different last digit.
+
 # Core data stack
-pandas>=2.1
-numpy>=1.26
-scipy>=1.11
+pandas==3.0.6
+numpy==2.5.5
+scipy==1.18.1
 
 # Machine learning
-scikit-learn>=1.4
-xgboost>=2.0
-lightgbm>=4.1
+scikit-learn==1.9.1
+xgboost==3.2.0
+lightgbm==4.7.0
 
 # Explainability (Model Risk Management)
-shap>=0.44
+shap==0.54.1
 
 # Visualisation
-matplotlib>=3.8
+matplotlib==3.11.2
 
 # I/O & persistence
-joblib>=1.3
-pyarrow>=14.0
+joblib==1.6.0
+pyarrow==27.0.0
 
 # Tests
-pytest>=7.4
+pytest==9.2.0

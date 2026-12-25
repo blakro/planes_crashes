@@ -14,6 +14,12 @@ import pytest
 from src import config
 
 
+@pytest.fixture(autouse=True)
+def _figures_go_to_a_temporary_folder(tmp_path, monkeypatch):
+    """Tests draw for real, but never over the published ``reports/figures``."""
+    monkeypatch.setattr(config, "FIGURES_DIR", tmp_path)
+
+
 @pytest.fixture(scope="session")
 def real_clean_data() -> pd.DataFrame:
     if not config.CLEAN_CSV.exists():

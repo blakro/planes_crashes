@@ -78,7 +78,7 @@ TARGET = "no_survivors"
 # --------------------------------------------------------------------------- #
 # Primary protocol is an out-of-time split: the model is trained on the past and
 # validated on the future, which is how it would be deployed. 1997 yields an
-# ~80/20 partition on this dataset.
+# ~85/15 partition on this dataset.
 SPLIT_YEAR = 1997
 RANDOM_STATE = 42
 CV_FOLDS = 5

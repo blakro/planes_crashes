@@ -1,5 +1,7 @@
 # Accidents aériens : ce que raconte un siècle de données
 
+[![Tests](https://github.com/blakro/planes_crashes/actions/workflows/tests.yml/badge.svg)](https://github.com/blakro/planes_crashes/actions/workflows/tests.yml)
+
 Un projet de science des données de bout en bout, construit sur le registre
 historique **réel** des accidents d'avion depuis 1908. Il répond à deux
 questions : *qu'est-ce que ces données nous apprennent sur la survie en cas
@@ -173,7 +175,7 @@ que les deux périodes ne se chevauchent jamais.
 
 ---
 
-## Trois défauts trouvés et corrigés en cours de route
+## Quatre défauts trouvés et corrigés en cours de route
 
 Ce ne sont pas des anecdotes : ce sont les erreurs que la démarche de
 validation a permis d'attraper.
@@ -202,6 +204,14 @@ réponse. Mesurée correctement (hors bloc de validation), la variable ne vaut q
 0,554. C'est le test qui était faux, pas la variable — et c'est aussi ce qui
 justifie de regrouper les compagnies rares dans le modèle.
 
+**Un « champion » qui dépendait de la version d'une bibliothèque.** Les versions
+n'étaient pas figées. Avec XGBoost 3.4.1 ou 3.5.0, le score de XGBoost en
+validation croisée passe de 0,7091 à 0,7076 ou 0,7073, sous la forêt aléatoire
+(0,7087), qui devient alors « champion ». Les cinq autres modèles ne bougent pas
+d'un chiffre. `requirements.txt` fixe désormais les versions exactes. La
+recommandation, elle, ne change pas : ces écarts sont trop petits pour départager
+deux modèles.
+
 ---
 
 ## Ce qu'il y a dans le dépôt
@@ -217,19 +227,23 @@ src/
   data_processing.py   nettoyage, dates, heures, résolution géographique
   features.py          construction des variables + garde-fous anti-fuite
   train.py             découpe, validation croisée, simple vs avancé
-  evaluate.py          performances, SHAP, test de fuite, dérive
+  evaluate.py          performances, erreurs, SHAP, test de fuite, dérive
+  check_reproducibility.py  compare un nouveau calcul aux résultats publiés
 docs/
   EXECUTIVE_REPORT.md          pour un comité de direction
   MODEL_VALIDATION_DOSSIER.md  pour une équipe d'audit / validation
 reports/
   figures/      courbes ROC/PR, calibration, matrices de confusion, SHAP
-  metrics/      tous les résultats en JSON — la source de chaque chiffre des documents
-tests/          132 tests automatiques, dont une série dédiée aux fuites
+  metrics/      tous les résultats en JSON — la source des tableaux des documents
+tests/          156 tests automatiques, dont une série dédiée aux fuites et une
+                qui compare les tableaux des documents aux résultats
 ```
 
 ---
 
 ## Faire tourner le projet
+
+Avec Python 3.12 :
 
 ```bash
 pip install -r requirements.txt
@@ -251,8 +265,8 @@ Chaque étape écrit ses résultats sur disque et peut être relancée seule.
 
 Les modèles entraînés (`reports/models/`) **ne sont pas versionnés** : `make
 train` les régénère à l'identique. Ce sont les fichiers JSON et les figures de
-`reports/` qui font foi — chaque chiffre des deux documents en est extrait, et
-la correspondance est vérifiée automatiquement.
+`reports/` qui font foi. Les tableaux de ce README et des deux documents leur
+sont comparés automatiquement, case par case (`tests/test_documents.py`).
 
 ---
 
@@ -288,18 +302,24 @@ Quelques enseignements du rapport exécutif, tirés des données réelles :
 - **Couverture inégale.** Les accidents anciens et militaires sont sous-recensés
   et biaisés vers les cas graves ; les petits accidents d'aviation générale sont
   sous-déclarés sur toute la période.
-- **Le registre s'arrête en juin 2009.** Aucune donnée des quinze dernières
-  années.
+- **Le registre s'arrête en juin 2009.** Rien de ce qui a changé depuis dans la
+  sécurité aérienne n'y figure.
 - **Un double comptage dans la source.** Le bilan au sol du 11 septembre 2001
-  (2 750 victimes) est attribué à *chacun* des deux avions, ce qui gonfle le
-  total centenaire d'environ 33 %. Signalé et documenté plutôt que corrigé en
-  silence, pour ne pas altérer le fichier source.
+  (2 750 victimes) est attribué à *chacun* des deux avions : un tiers du total
+  centenaire (8 361) est donc compté deux fois. Signalé et documenté plutôt que
+  corrigé en silence, pour ne pas altérer le fichier source.
 
 ---
 
 ## Reproductibilité
 
-L'ensemble est reproductible au bit près : deux exécutions consécutives de
-`python -m src.train` donnent des scores identiques à la 8ᵉ décimale. À partir
-de l'empreinte SHA-256 du manifeste, n'importe quel auditeur peut refaire le
-parcours complet et retrouver chacun des chiffres publiés.
+Avec les versions de `requirements.txt`, tout refaire depuis le fichier brut
+redonne les mêmes données, au bit près, et les mêmes résultats. Pour le vérifier :
+
+```bash
+make all
+python -m src.check_reproducibility
+```
+
+GitHub Actions fait ce calcul complet à chaque modification. À partir de
+l'empreinte SHA-256 du manifeste, n'importe quel auditeur peut le refaire aussi.
